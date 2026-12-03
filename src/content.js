@@ -30,5 +30,5 @@ export const services = [
 
 export const contacts = {
   telegram: { label: '@loioog', href: 'https://t.me/loioog' },
-  vk: { label: 'vk.ru/shadhadfx19', href: 'https://vk.ru/shadhadfx19' },
+  vk: { label: 'Профиль ВКонтакте', href: 'https://vk.ru/shadhadfx19' },
 };
