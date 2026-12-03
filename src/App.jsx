@@ -44,7 +44,7 @@ function DemoArt({ kind, hero = false }) {
 function SitePreview() {
   return <div className="site-preview">
     <div className="preview-bar" aria-hidden="true"><span/><span/><span/><b>Макет сайта</b></div>
-    <iframe src="https://fliik1.github.io/coffedemo/" title="Предпросмотр макета сайта кофейни" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" />
+    <iframe src="https://fliik1.github.io/coffedemo/" title="Предпросмотр макета сайта кофейни" loading="lazy" referrerPolicy="no-referrer" sandbox="allow-scripts" />
   </div>;
 }
 
