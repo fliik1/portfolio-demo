@@ -17,22 +17,42 @@ function Cta({ href, children, light = false }) {
   return (
     <a className={`cta ${light ? 'cta-light' : ''}`} href={href}>
       <span className="cta-label">{children}</span>
-      <span className="cta-icon"><span className="cta-icon-track"><Arrow /><Arrow /></span></span>
+      <motion.span className="cta-icon" aria-hidden="true" whileHover="hover" whileTap="tap">
+        <motion.span className="cta-icon-track" variants={{ hover: { x: -39 }, tap: { scale: 0.88 } }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}>
+          <Arrow /><Arrow />
+        </motion.span>
+      </motion.span>
     </a>
   );
 }
 
-function Reveal({ children, className = '', delay = 0 }) {
+function Reveal({ children, className = '', delay = 0, ...props }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial={reduce ? { opacity: 1 } : { opacity: 0, y: 28 }}
+      {...props}
+      initial={reduce ? { opacity: 1 } : { opacity: 0, y: 34 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: reduce ? 0 : 0.62, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: reduce ? 0 : 0.78, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
     >{children}</motion.div>
   );
+}
+
+function HeroEntrance({ children, className, as: Component = 'div' }) {
+  const reduce = useReducedMotion();
+  return <motion.div className={className} as={Component} initial={reduce ? false : 'hidden'} animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.14, delayChildren: 0.12 } } }}>{children}</motion.div>;
+}
+
+function HeroItem({ children, className }) {
+  const reduce = useReducedMotion();
+  return <motion.div className={className} variants={{ hidden: { opacity: 0, y: reduce ? 0 : 24 }, visible: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] } } }}>{children}</motion.div>;
+}
+
+function HeroArt() {
+  const reduce = useReducedMotion();
+  return <motion.div className="hero-art" initial={reduce ? false : { opacity: 0, scale: 0.92, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: reduce ? 0 : 1.15, delay: reduce ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}><div className="art-frame"><motion.div className="art-arc art-arc-one" animate={reduce ? undefined : { rotate: [-25, -13, -25] }} transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }} /><motion.div className="art-arc art-arc-two" animate={reduce ? undefined : { rotate: [22, 40, 22] }} transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }} /><motion.div className="art-dot" animate={reduce ? undefined : { y: [0, -13, 0], scale: [1, 1.06, 1] }} transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }} /><span className="art-label">DESIGN<br />WITH INTENT</span><span className="art-index">01 — 05</span></div></motion.div>;
 }
 
 function FadeThrough({ words }) {
@@ -87,9 +107,9 @@ function App() {
     <Header />
     <main id="top">
       <section className="hero shell" aria-labelledby="hero-title">
-        <div className="hero-topline"><span>Демо-портфолио / 2026</span><span>Дизайн, в котором есть смысл</span></div>
-        <div className="hero-body"><Reveal className="hero-copy"><p className="hero-kicker">Привет, я {profile.name}</p><h1 id="hero-title">Создаю<br /><span className="blue-line">цифровые</span><br /><FadeThrough words={['впечатления.', 'истории.', 'решения.']} /></h1><p className="hero-description">{profile.role}. Превращаю сложные задачи в ясные, живые и удобные интерфейсы.</p><Cta href="#work">Посмотреть работы</Cta></Reveal><div className="hero-art" aria-hidden="true"><div className="art-frame"><div className="art-arc art-arc-one"></div><div className="art-arc art-arc-two"></div><div className="art-dot"></div><span className="art-label">DESIGN<br />WITH INTENT</span><span className="art-index">01 — 05</span></div></div></div>
-        <div className="hero-bottom"><span>Независимый дизайнер · Работаю удалённо</span><a href="#about">Листайте ниже <span aria-hidden="true">↓</span></a></div>
+        <HeroEntrance className="hero-topline" as="div"><HeroItem><span>Демо-портфолио / 2026</span></HeroItem><HeroItem><span>Дизайн, в котором есть смысл</span></HeroItem></HeroEntrance>
+        <div className="hero-body"><HeroEntrance className="hero-copy"><HeroItem><p className="hero-kicker">Привет, я {profile.name}</p></HeroItem><HeroItem><h1 id="hero-title">Создаю<br /><span className="blue-line">цифровые</span><br /><FadeThrough words={['впечатления.', 'истории.', 'решения.']} /></h1></HeroItem><HeroItem><p className="hero-description">{profile.role}. Превращаю сложные задачи в ясные, живые и удобные интерфейсы.</p></HeroItem><HeroItem><Cta href="#work">Посмотреть работы</Cta></HeroItem></HeroEntrance><HeroArt /></div>
+        <HeroEntrance className="hero-bottom" as="div"><HeroItem><span>Независимый дизайнер · Работаю удалённо</span></HeroItem><HeroItem><a href="#about">Листайте ниже <span aria-hidden="true">↓</span></a></HeroItem></HeroEntrance>
       </section>
 
       <section id="work" className="work section-pad shell" aria-labelledby="work-heading"><SectionHeading id="work-heading" number="01" eyebrow="Избранное" title="Работы" lead="Несколько примеров того, как идея становится понятным визуальным опытом. Все проекты ниже — демонстрационные концепты." /><div className="projects-grid">{projects.map((project, index) => <Reveal className={`project project-${index + 1}`} key={project.number} delay={index * 0.07}><div className="project-image"><ProjectVisual type={project.visual} /></div><div className="project-meta"><span>Концепт / {project.number}</span><span>{project.category}</span></div><div className="project-title"><h3>{project.title}</h3><span aria-hidden="true">↗</span></div><p>{project.description}</p><div className="project-role">{project.role}</div></Reveal>)}</div></section>
