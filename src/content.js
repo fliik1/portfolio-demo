@@ -1,4 +1,4 @@
-export const filters = ['Все', 'Сайт', 'Карточки товаров', 'Обложки', 'Визитки'];
+export const filters = ['Все', 'Сайт', 'Аватарки', 'Карточки товаров', 'Обложки', 'Визитки'];
 
 // Демонстрационные макеты, не выполненные заказы.
 export const projects = [
@@ -12,8 +12,13 @@ export const projects = [
     { src: 'cards/06-package.png', alt: 'Кепка в подарочной упаковке' },
     { src: 'cards/07-details.png', alt: 'Кепка и детали материала в композиции' },
   ] },
-  { id: '03', title: 'Идея в движении', category: 'Обложки', description: 'Демонстрационная обложка для публикации.', visual: 'move' },
-  { id: '04', title: 'Линия света', category: 'Визитки', description: 'Концепт визитки с выразительной типографикой.', visual: 'orbit' },
+  { id: '03', title: 'Логотипы для брендов', category: 'Аватарки', description: 'Три графических образа для профилей и страниц брендов.', visual: 'orbit', images: [
+    { src: 'avatars/mila-beauty.png', alt: 'Монограмма MILA BEAUTY с цветочным знаком' },
+    { src: 'avatars/cutheads.png', alt: 'Эмблема барбершопа CUTHEADS с инструментами' },
+    { src: 'avatars/ashtag-store.png', alt: 'Логотип ASHTAG STORE с вешалкой' },
+  ] },
+  { id: '04', title: 'Идея в движении', category: 'Обложки', description: 'Демонстрационная обложка для публикации.', visual: 'move' },
+  { id: '05', title: 'Линия света', category: 'Визитки', description: 'Концепт визитки с выразительной типографикой.', visual: 'orbit' },
 ];
 
 export const services = [
