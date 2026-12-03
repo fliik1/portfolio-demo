@@ -20,7 +20,7 @@ function Header() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
   return <header className="site-header"><div className="shell header-row">
-    <a className="brand" href="#top" aria-label="Форма, на главную"><span className="brand-symbol" aria-hidden="true">ф.</span><span>форма<span className="brand-descriptor">графический дизайн</span></span></a>
+    <a className="brand" href="#top" aria-label="Никита Портфолио, на главную"><span className="brand-symbol" aria-hidden="true">н.</span><span>никита<span className="brand-descriptor">портфолио</span></span></a>
     <nav className="desktop-nav" aria-label="Основная навигация">{nav.map(([title, id]) => <a href={`#${id}`} key={id}>{title}</a>)}</nav>
     <a className="header-cta" href="#contacts">Обсудить проект <span aria-hidden="true">↗</span></a>
     <button className={`menu-toggle ${open ? 'is-open' : ''}`} type="button" aria-label={open ? 'Закрыть меню' : 'Открыть меню'} aria-controls="mobile-menu" aria-expanded={open} onClick={() => setOpen(v => !v)}><span/><span/></button>
@@ -82,4 +82,4 @@ function Contacts() {
   return <section className="contacts section-pad" id="contacts" aria-labelledby="contacts-title"><div className="shell contact-layout"><Reveal><p className="eyebrow">Контакты</p><h2 id="contacts-title">Есть проект?<br/><em>Давайте обсудим.</em></h2><p className="contact-intro">Расскажите о задаче, и вместе найдём подходящий визуальный язык.</p></Reveal><Reveal className="contact-list" delay={.1}><ContactRow label="Telegram" value={contacts.telegram}/><ContactRow label="Почта" value={contacts.email} type="email"/><ContactRow label="Другая площадка" value={contacts.other}/><p className="contact-hint">Здесь появятся мои реальные контакты.</p></Reveal></div></section>;
 }
 
-export default function App() { return <><a className="skip-link" href="#main">К содержимому</a><Header/><main id="main"><Hero/><Work/><Services/><About/><Contacts/></main><footer className="footer"><div className="shell footer-row"><a href="#top" className="footer-brand">форма<span>.</span></a><span>Графический дизайн</span><a href="#top">Наверх ↑</a></div></footer></>; }
+export default function App() { return <><a className="skip-link" href="#main">К содержимому</a><Header/><main id="main"><Hero/><Work/><Services/><About/><Contacts/></main><footer className="footer"><div className="shell footer-row"><a href="#top" className="footer-brand">никита портфолио<span>.</span></a><span>Графический дизайн</span><a href="#top">Наверх ↑</a></div></footer></>; }
