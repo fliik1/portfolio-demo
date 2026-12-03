@@ -58,7 +58,7 @@ function ProductGallery({ images, title }) {
     </AnimatePresence>
     <button className="gallery-arrow gallery-prev" type="button" aria-label="Предыдущее фото" onClick={() => move(-1)}><ArrowIcon /></button>
     <button className="gallery-arrow gallery-next" type="button" aria-label="Следующее фото" onClick={() => move(1)}><ArrowIcon /></button>
-    <span className="gallery-count" aria-live="polite">{String(index + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}</span>
+    <span className="gallery-count" aria-live="polite">{index + 1} / {images.length}</span>
   </div>;
 }
 
