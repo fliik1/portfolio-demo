@@ -14,15 +14,20 @@ function Arrow({ diagonal = false }) {
 }
 
 function Cta({ href, children, light = false }) {
+  const reduce = useReducedMotion();
   return (
-    <a className={`cta ${light ? 'cta-light' : ''}`} href={href}>
+    <motion.a className={`cta ${light ? 'cta-light' : ''}`} href={href}
+      initial="rest" whileHover="active" whileFocus="active" whileTap="pressed"
+      variants={{ rest: { scale: 1 }, active: { scale: 1 }, pressed: { scale: reduce ? 1 : 0.97 } }}>
       <span className="cta-label">{children}</span>
-      <motion.span className="cta-icon" aria-hidden="true" whileHover="hover" whileTap="tap">
-        <motion.span className="cta-icon-track" variants={{ hover: { x: -39 }, tap: { scale: 0.88 } }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}>
+      <span className="cta-icon" aria-hidden="true">
+        <motion.span className="cta-icon-track"
+          variants={{ rest: { x: 0 }, active: { x: reduce ? 0 : -39 }, pressed: { x: reduce ? 0 : -39 } }}
+          transition={{ duration: reduce ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}>
           <Arrow /><Arrow />
         </motion.span>
-      </motion.span>
-    </a>
+      </span>
+    </motion.a>
   );
 }
 
@@ -40,9 +45,9 @@ function Reveal({ children, className = '', delay = 0, ...props }) {
   );
 }
 
-function HeroEntrance({ children, className, as: Component = 'div' }) {
+function HeroEntrance({ children, className, as: _tag = 'div' }) {
   const reduce = useReducedMotion();
-  return <motion.div className={className} as={Component} initial={reduce ? false : 'hidden'} animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.14, delayChildren: 0.12 } } }}>{children}</motion.div>;
+  return <motion.div className={className} initial={reduce ? false : 'hidden'} animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.14, delayChildren: 0.12 } } }}>{children}</motion.div>;
 }
 
 function HeroItem({ children, className }) {
@@ -68,10 +73,10 @@ function FadeThrough({ words }) {
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={words[index]}
-          initial={reduce ? false : { opacity: 0, y: 7, filter: 'blur(3px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          exit={reduce ? undefined : { opacity: 0, y: -7, filter: 'blur(3px)' }}
-          transition={{ duration: reduce ? 0 : 0.22, ease: 'easeOut' }}
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={reduce ? undefined : { opacity: 0 }}
+          transition={{ opacity: { duration: reduce ? 0 : 0.28, ease: 'easeOut' } }}
         >{words[index]}</motion.span>
       </AnimatePresence>
       <span className="fade-sizer" aria-hidden="true">{words.reduce((a, b) => a.length > b.length ? a : b)}</span>
