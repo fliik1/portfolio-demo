@@ -1,156 +1,85 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'motion/react';
-import { profile, projects, services, skills, tools } from './content.js';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { contacts, filters, projects, services } from './content.js';
 
-const ReducedMotion = createContext(false);
+const ease = [0.22, 1, 0.36, 1];
+const nav = [['Работы', 'work'], ['Услуги', 'services'], ['Обо мне', 'about'], ['Контакты', 'contacts']];
 
-const nav = [
-  ['Работы', '#work'],
-  ['Обо мне', '#about'],
-  ['Услуги', '#services'],
-  ['Контакты', '#contact'],
-];
-
-function Arrow({ diagonal = false }) {
-  return <span aria-hidden="true" className="arrow">{diagonal ? '↗' : '→'}</span>;
-}
-
-function Cta({ href, children, light = false }) {
-  const reduce = useContext(ReducedMotion);
-  return (
-    <motion.a className={`cta ${light ? 'cta-light' : ''}`} href={href}
-      initial="rest" whileHover="active" whileFocus="active" whileTap="pressed"
-      variants={{
-        rest: { backgroundColor: light ? '#ffffff' : '#2456ae', color: light ? '#102b60' : '#ffffff', y: 0, scale: 1 },
-        active: { backgroundColor: '#d94b90', color: '#ffffff', y: reduce ? 0 : -2, scale: 1 },
-        pressed: { backgroundColor: '#c83c80', color: '#ffffff', y: 0, scale: reduce ? 1 : 0.97 },
-      }}
-      transition={{ duration: reduce ? 0 : 0.22, ease: 'easeOut' }}>
-      <span className="cta-label">{children}</span>
-      <motion.span className="cta-icon" aria-hidden="true"
-        variants={{ rest: { backgroundColor: light ? '#102b60' : '#ffffff' }, active: { backgroundColor: '#ffffff' }, pressed: { backgroundColor: '#ffffff' } }}
-        transition={{ duration: reduce ? 0 : 0.22 }}>
-        <motion.span className="cta-icon-track"
-          variants={{ rest: { x: 0 }, active: { x: reduce ? 0 : -39 }, pressed: { x: reduce ? 0 : -39 } }}
-          transition={{ duration: reduce ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}>
-          <Arrow /><Arrow />
-        </motion.span>
-      </motion.span>
-    </motion.a>
-  );
-}
-
-function Reveal({ children, className = '', delay = 0, ...props }) {
-  const reduce = useContext(ReducedMotion);
-  return (
-    <motion.div
-      className={className}
-      {...props}
-      initial={reduce ? { opacity: 1 } : { opacity: 0, y: 34 }}
-      animate={reduce ? { opacity: 1, y: 0 } : undefined}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: reduce ? 0 : 0.78, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
-    >{children}</motion.div>
-  );
-}
-
-function HeroEntrance({ children, className, as: _tag = 'div' }) {
-  const reduce = useContext(ReducedMotion);
-  return <motion.div className={className} initial={reduce ? false : 'hidden'} animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.14, delayChildren: 0.12 } } }}>{children}</motion.div>;
-}
-
-function HeroItem({ children, className }) {
-  const reduce = useContext(ReducedMotion);
-  return <motion.div className={className} variants={{ hidden: { opacity: 0, y: reduce ? 0 : 24 }, visible: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] } } }}>{children}</motion.div>;
-}
-
-function HeroArt() {
-  const reduce = useContext(ReducedMotion);
-  return <motion.div className="hero-art" initial={reduce ? false : { opacity: 0, scale: 0.92, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: reduce ? 0 : 1.15, delay: reduce ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}><div className="art-frame"><motion.div className="art-arc art-arc-one" animate={reduce ? { rotate: -25, transition: { duration: 0 } } : { rotate: [-25, -13, -25] }} transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }} /><motion.div className="art-arc art-arc-two" animate={reduce ? { rotate: 22, transition: { duration: 0 } } : { rotate: [22, 40, 22] }} transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }} /><motion.div className="art-dot" animate={reduce ? { y: 0, scale: 1, transition: { duration: 0 } } : { y: [0, -13, 0], scale: [1, 1.06, 1] }} transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }} /><span className="art-label">DESIGN<br />WITH INTENT</span><span className="art-index">01 — 05</span></div></motion.div>;
-}
-
-function FadeThrough({ words }) {
-  const [index, setIndex] = useState(0);
-  const reduce = useContext(ReducedMotion);
-  useEffect(() => {
-    if (reduce) return undefined;
-    const timer = window.setInterval(() => setIndex(current => (current + 1) % words.length), 4200);
-    return () => window.clearInterval(timer);
-  }, [reduce, words.length]);
-  return (
-    <span className="fade-through">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={words[index]}
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={reduce ? undefined : { opacity: 0 }}
-          transition={{ opacity: { duration: reduce ? 0 : 0.28, ease: 'easeOut' } }}
-        >{words[index]}</motion.span>
-      </AnimatePresence>
-      <span className="fade-sizer" aria-hidden="true">{words.reduce((a, b) => a.length > b.length ? a : b)}</span>
-    </span>
-  );
+function Reveal({ children, className = '', delay = 0 }) {
+  const reduce = useReducedMotion();
+  return <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .13 }} transition={{ duration: reduce ? 0 : .65, delay: reduce ? 0 : delay, ease }}>{children}</motion.div>;
 }
 
 function Header() {
   const [open, setOpen] = useState(false);
-  return (
-    <header className="site-header">
-      <a className="brand" href="#top" aria-label="На главную"><span className="brand-mark">{profile.initials}<span>.</span></span><span className="brand-name">Портфолио<br />дизайнера</span></a>
-      <nav className="desktop-nav" aria-label="Основная навигация">{nav.map(([label, href], i) => <a href={href} key={href}><span>0{i + 1}</span> {label}</a>)}</nav>
-      <a className="header-contact" href="#contact">Обсудить проект <Arrow diagonal /></a>
-      <button className="menu-button" type="button" aria-label={open ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}><span></span><span></span></button>
-      <AnimatePresence>{open && <motion.nav id="mobile-menu" className="mobile-nav" aria-label="Мобильная навигация" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}>{nav.map(([label, href], i) => <a key={href} href={href} onClick={() => setOpen(false)}><small>0{i + 1}</small>{label}<Arrow diagonal /></a>)}</motion.nav>}</AnimatePresence>
-    </header>
-  );
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event) => { if (event.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+  return <header className="site-header"><div className="shell header-row">
+    <a className="brand" href="#top" aria-label="Форма, на главную"><span className="brand-symbol" aria-hidden="true">ф.</span><span>форма<span className="brand-descriptor">графический дизайн</span></span></a>
+    <nav className="desktop-nav" aria-label="Основная навигация">{nav.map(([title, id]) => <a href={`#${id}`} key={id}>{title}</a>)}</nav>
+    <a className="header-cta" href="#contacts">Обсудить проект <span aria-hidden="true">↗</span></a>
+    <button className={`menu-toggle ${open ? 'is-open' : ''}`} type="button" aria-label={open ? 'Закрыть меню' : 'Открыть меню'} aria-controls="mobile-menu" aria-expanded={open} onClick={() => setOpen(v => !v)}><span/><span/></button>
+  </div><AnimatePresence>{open && <motion.nav id="mobile-menu" className="mobile-menu" aria-label="Мобильная навигация" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: reduce ? 0 : .28, ease }}>{nav.map(([title, id]) => <a href={`#${id}`} key={id} onClick={() => setOpen(false)}>{title}<span aria-hidden="true">↗</span></a>)}</motion.nav>}</AnimatePresence></header>;
 }
 
-function SectionHeading({ id, number, eyebrow, title, lead }) {
-  return <Reveal className="section-heading"><div><div className="eyebrow"><span>{number}</span> / {eyebrow}</div><h2 id={id}>{title}</h2></div>{lead && <p>{lead}</p>}</Reveal>;
+function DemoArt({ kind, hero = false }) {
+  const label = { orbit: 'Аватарка «Линия света»', move: 'Баннер «Идея в движении»', point: 'Карточка сайта «Точка сборки»', rhythm: 'Аватарка «Свой ритм»', angle: 'Баннер «Новый ракурс»', forms: 'Графика «Формы и смыслы»' }[kind];
+  return <div className={`demo-art art-${kind} ${hero ? 'hero-art' : ''}`} role="img" aria-label={`Демонстрационный макет: ${label}`}>
+    {kind === 'orbit' && <><span className="orbit-halo"/><span className="orbit-core">л<span>с</span></span><span className="art-tiny orbit-tiny">ЛИНИЯ СВЕТА / ВИЗУАЛЬНЫЙ КАНАЛ</span></>}
+    {kind === 'move' && <><span className="move-outline">В ДВИЖЕНИИ</span><strong>ИДЕЯ<br/>В ДВИЖЕНИИ</strong><span className="move-sun"/><span className="art-tiny move-tiny">ЦИФРОВОЕ СОБЫТИЕ / КОНЦЕПТ</span></>}
+    {kind === 'point' && <div className="point-window"><div className="point-head"><b>точка.</b><span>О проекте　 Каталог　 Контакты</span></div><div className="point-body"><span>НОВАЯ КОЛЛЕКЦИЯ</span><strong>Собери<br/>своё.</strong><i>Предметы для идей и жизни</i><span className="point-button">Смотреть</span></div><span className="point-arc"/></div>}
+    {kind === 'rhythm' && <><span className="rhythm-ring"/><strong>свой<br/>ритм<span>.</span></strong><span className="art-tiny rhythm-tiny">ПРОСТРАНСТВО ДЛЯ СЕБЯ</span></>}
+    {kind === 'angle' && <><span className="angle-plane"/><span className="angle-line"/><strong>НОВЫЙ<br/>РАКУРС</strong><span className="art-tiny angle-tiny">СМОТРИ ШИРЕ / 2026</span></>}
+    {kind === 'forms' && <><span className="forms-disc"/><span className="forms-stripe"/><strong>форма<br/>смысла.</strong><span className="art-tiny forms-tiny">ВИЗУАЛЬНАЯ СЕРИЯ</span></>}
+    {!hero && <span className="demo-stamp">Демо-макет</span>}
+  </div>;
 }
 
-function ProjectVisual({ type }) {
-  if (type === 'forma') return <div className="visual visual-forma" aria-hidden="true"><div className="forma-window"><div className="forma-side"><b>forma<span>.</span></b><i>Главная</i><i>Мои задачи</i><i>Календарь</i><i>Проекты</i></div><div className="forma-main"><div className="forma-top">Вторник, 18 июня <span>○ &nbsp; ◉</span></div><strong>Хорошего дня,<br />Александра.</strong><p>Сегодня у вас 3 важные задачи</p><div className="forma-cards"><div><small>В работе</small><b>06</b><em></em><em></em></div><div><small>На этой неделе</small><b>12</b><em></em><em></em></div></div></div></div></div>;
-  if (type === 'noma') return <div className="visual visual-noma" aria-hidden="true"><div className="noma-top">NOMA <span>COLLECTION&nbsp;&nbsp;&nbsp; ABOUT&nbsp;&nbsp;&nbsp; MENU</span></div><div className="noma-object"><span></span></div><div className="noma-caption"><small>OBJECTS FOR QUIET LIVING</small><strong>Форма<br />тишины.</strong><span>01 / 04</span></div></div>;
-  return <div className="visual visual-smena" aria-hidden="true"><div className="smena-orbit orbit-one"></div><div className="smena-orbit orbit-two"></div><div className="smena-top">смена<span>программы &nbsp;&nbsp; журнал &nbsp;&nbsp; войти</span></div><div className="smena-copy"><small>УЧИСЬ В СВОЁМ РИТМЕ</small><strong>Новый навык.<br />Новый взгляд.</strong><span>Найти программу <Arrow /></span></div><div className="smena-circle">→</div></div>;
+function Hero() {
+  const reduce = useReducedMotion();
+  const fade = (delay) => ({ initial: reduce ? false : { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: reduce ? 0 : .75, delay: reduce ? 0 : delay, ease } });
+  return <section className="hero shell" id="top" aria-labelledby="hero-title"><div className="hero-copy">
+    <motion.p className="eyebrow" {...fade(0)}>Портфолио графического дизайнера</motion.p>
+    <motion.h1 id="hero-title" {...fade(.08)}>Делаю дизайн,<br/><em>который замечают.</em></motion.h1>
+    <motion.p className="hero-description" {...fade(.18)}>Я занимаюсь графическим дизайном: создаю аватарки, баннеры, карточки для сайтов и другую графику для цифровых проектов. Помогаю идеям обрести узнаваемый визуальный образ.</motion.p>
+    <motion.div className="hero-actions" {...fade(.26)}><a className="button button-primary" href="#work">Смотреть работы <span aria-hidden="true">↗</span></a><a className="button button-outline" href="#contacts">Связаться со мной <span aria-hidden="true">↗</span></a></motion.div>
+  </div><motion.div className="hero-showcase" initial={reduce ? false : { opacity: 0, x: 34 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: reduce ? 0 : .9, delay: .16, ease }} aria-label="Примеры демонстрационных макетов">
+    <div className="showcase-back"><DemoArt kind="move" hero/></div><div className="showcase-avatar"><DemoArt kind="orbit" hero/></div><div className="showcase-card"><DemoArt kind="point" hero/></div><span className="showcase-caption">Демонстрационные макеты: аватарка, баннер, карточка сайта</span>
+  </motion.div></section>;
 }
 
-function App() {
-  const systemReduced = useReducedMotion();
-  const [override, setOverride] = useState(() => localStorage.getItem('portfolio-motion'));
-  const reduce = override === null ? Boolean(systemReduced) : override === 'off';
-
-  function toggleMotion() {
-    const next = reduce ? 'on' : 'off';
-    localStorage.setItem('portfolio-motion', next);
-    setOverride(next);
-  }
-
-  return <ReducedMotion.Provider value={reduce}><MotionConfig reducedMotion={reduce ? 'always' : 'never'}><div className={reduce ? 'reduce-motion' : undefined}>
-    <button className="motion-toggle" type="button" aria-label="Анимации" aria-pressed={!reduce} onClick={toggleMotion}>
-      Анимации · {reduce ? 'выкл' : 'вкл'}
-    </button>
-    <Header />
-    <main id="top">
-      <section className="hero shell" aria-labelledby="hero-title">
-        <HeroEntrance className="hero-topline" as="div"><HeroItem><span>Демо-портфолио / 2026</span></HeroItem><HeroItem><span>Дизайн, в котором есть смысл</span></HeroItem></HeroEntrance>
-        <div className="hero-body"><HeroEntrance className="hero-copy"><HeroItem><p className="hero-kicker">Привет, я {profile.name}</p></HeroItem><HeroItem><h1 id="hero-title">Создаю<br /><span className="blue-line">цифровые</span><br /><FadeThrough words={['впечатления.', 'истории.', 'решения.']} /></h1></HeroItem><HeroItem><p className="hero-description">{profile.role}. Превращаю сложные задачи в ясные, живые и удобные интерфейсы.</p></HeroItem><HeroItem><Cta href="#work">Посмотреть работы</Cta></HeroItem></HeroEntrance><HeroArt /></div>
-        <HeroEntrance className="hero-bottom" as="div"><HeroItem><span>Независимый дизайнер · Работаю удалённо</span></HeroItem><HeroItem><a href="#about">Листайте ниже <span aria-hidden="true">↓</span></a></HeroItem></HeroEntrance>
-      </section>
-
-      <section id="work" className="work section-pad shell" aria-labelledby="work-heading"><SectionHeading id="work-heading" number="01" eyebrow="Избранное" title="Работы" lead="Несколько примеров того, как идея становится понятным визуальным опытом. Все проекты ниже — демонстрационные концепты." /><div className="projects-grid">{projects.map((project, index) => <Reveal className={`project project-${index + 1}`} key={project.number} delay={index * 0.07}><div className="project-image"><ProjectVisual type={project.visual} /></div><div className="project-meta"><span>Концепт / {project.number}</span><span>{project.category}</span></div><div className="project-title"><h3>{project.title}</h3><span aria-hidden="true">↗</span></div><p>{project.description}</p><div className="project-role">{project.role}</div></Reveal>)}</div></section>
-
-      <section id="about" className="about section-pad" aria-labelledby="about-heading"><div className="shell"><SectionHeading id="about-heading" number="02" eyebrow="Мой подход" title="Обо мне" /><div className="about-grid"><Reveal><p className="about-statement">Хороший дизайн начинается с <span>внимания</span> — к человеку, задаче и каждой детали.</p></Reveal><Reveal className="about-detail" delay={0.1}><p>{profile.about}</p><div className="skill-columns"><div><h3>Навыки</h3><ul>{skills.map(x => <li key={x}>{x}</li>)}</ul></div><div><h3>Инструменты</h3><ul>{tools.map(x => <li key={x}>{x}</li>)}</ul></div></div></Reveal></div></div></section>
-
-      <section id="services" className="services section-pad shell" aria-labelledby="services-heading"><SectionHeading id="services-heading" number="03" eyebrow="Чем могу помочь" title="Направления" lead="Подключаюсь на разных этапах: от поиска идеи и структуры до готового визуального решения." /><div className="service-list">{services.map(s => <Reveal className="service-row" key={s.number}><span className="service-number">{s.number}</span><h3>{s.title}</h3><p>{s.text}</p><span className="service-arrow" aria-hidden="true">↗</span></Reveal>)}</div></section>
-
-      <section id="contact" className="contact section-pad" aria-labelledby="contact-heading"><div className="shell"><div className="eyebrow"><span>04</span> / Контакты</div><Reveal className="contact-grid"><div><h2 id="contact-heading">Есть идея?<br /><span>Давайте обсудим.</span></h2><p>Расскажите о задаче — вместе найдём подходящий формат работы.</p><Cta href={`mailto:${profile.email}?subject=Обсудить%20проект`} light>Написать письмо</Cta></div><div className="contact-side"><span className="contact-note">Демо-контакт · замените на свой</span><a className="email-link" href={`mailto:${profile.email}`}>{profile.email} <Arrow diagonal /></a><span className="contact-note">Соцсети · примеры ссылок</span><div className="socials">{profile.social.map(s => <a key={s.label} href={s.href} target="_blank" rel="noreferrer">{s.label}<Arrow diagonal /></a>)}</div></div></Reveal></div></section>
-    </main>
-    <footer className="footer shell"><a href="#top" className="footer-brand">{profile.initials}<span>.</span></a><span>© 2026 · Демо-портфолио</span><a href="#top">Наверх ↑</a></footer>
-  </div></MotionConfig></ReducedMotion.Provider>;
+function Work() {
+  const [filter, setFilter] = useState('Все');
+  const reduce = useReducedMotion();
+  const shown = filter === 'Все' ? projects : projects.filter(p => p.category === filter);
+  return <section className="work section-pad" id="work" aria-labelledby="work-title"><div className="shell">
+    <Reveal className="section-title-block"><p className="eyebrow">Портфолио / демонстрационные макеты</p><h2 id="work-title">Разные задачи.<br/><em>Один подход.</em></h2><p>Здесь собраны учебные концепты, которые показывают мой подход к композиции, цвету и типографике. Это не выполненные заказы.</p></Reveal>
+    <div className="filters" role="group" aria-label="Фильтр работ">{filters.map(f => <button type="button" key={f} className={filter === f ? 'filter active' : 'filter'} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}</div>
+    <motion.div className="project-grid" layout>{shown.map((project, index) => <motion.article className={`project project-${project.visual}`} key={project.id} layout initial={reduce ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: reduce ? 0 : .58, delay: reduce ? 0 : Math.min(index % 3, 2) * .09, ease }}><DemoArt kind={project.visual}/><div className="project-meta"><span>{project.category}</span><span>Демо-макет / {project.id}</span></div><h3>{project.title}</h3><p>{project.description}</p></motion.article>)}</motion.div>
+  </div></section>;
 }
 
-export default App;
+function Services() {
+  return <section className="services section-pad" id="services" aria-labelledby="services-title"><div className="shell services-layout"><Reveal className="services-intro"><p className="eyebrow">Что я делаю</p><h2 id="services-title">Графика<br/>для ваших <em>идей.</em></h2><p>Подбираю визуальный язык под задачу, формат и площадку.</p></Reveal><div className="service-list">{services.map((item, index) => <Reveal key={item.number} delay={index * .07} className="service-item"><span className="service-number">{item.number}</span><h3>{item.title}</h3><p>{item.detail}</p><span className="service-arrow" aria-hidden="true">↗</span></Reveal>)}</div></div></section>;
+}
 
+function About() {
+  return <section className="about section-pad" id="about" aria-labelledby="about-title"><div className="shell about-layout"><Reveal className="about-mark" aria-hidden="true"><span>ф<span>.</span></span></Reveal><Reveal className="about-copy"><p className="eyebrow">Обо мне</p><h2 id="about-title">Идея становится<br/><em>образом.</em></h2><p>Мне нравится превращать идеи в понятную и выразительную графику. В работе я уделяю внимание композиции, цвету и деталям, чтобы дизайн решал задачу и запоминался.</p></Reveal></div></section>;
+}
+
+function ContactRow({ label, value, type }) {
+  if (!value) return <div className="contact-row"><span>{label}</span><strong>Добавьте свою ссылку</strong><span aria-hidden="true">↗</span></div>;
+  const href = type === 'email' ? `mailto:${value}` : value;
+  return <a className="contact-row contact-link" href={href} target={type === 'email' ? undefined : '_blank'} rel={type === 'email' ? undefined : 'noopener noreferrer'}><span>{label}</span><strong>{value}</strong><span aria-hidden="true">↗</span></a>;
+}
+
+function Contacts() {
+  return <section className="contacts section-pad" id="contacts" aria-labelledby="contacts-title"><div className="shell contact-layout"><Reveal><p className="eyebrow">Контакты</p><h2 id="contacts-title">Есть проект?<br/><em>Давайте обсудим.</em></h2><p className="contact-intro">Расскажите о задаче, и вместе найдём подходящий визуальный язык.</p></Reveal><Reveal className="contact-list" delay={.1}><ContactRow label="Telegram" value={contacts.telegram}/><ContactRow label="Почта" value={contacts.email} type="email"/><ContactRow label="Другая площадка" value={contacts.other}/><p className="contact-hint">Здесь появятся мои реальные контакты.</p></Reveal></div></section>;
+}
+
+export default function App() { return <><a className="skip-link" href="#main">К содержимому</a><Header/><main id="main"><Hero/><Work/><Services/><About/><Contacts/></main><footer className="footer"><div className="shell footer-row"><a href="#top" className="footer-brand">форма<span>.</span></a><span>Графический дизайн</span><a href="#top">Наверх ↑</a></div></footer></>; }
