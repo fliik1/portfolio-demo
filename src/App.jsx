@@ -18,15 +18,22 @@ function Cta({ href, children, light = false }) {
   return (
     <motion.a className={`cta ${light ? 'cta-light' : ''}`} href={href}
       initial="rest" whileHover="active" whileFocus="active" whileTap="pressed"
-      variants={{ rest: { scale: 1 }, active: { scale: 1 }, pressed: { scale: reduce ? 1 : 0.97 } }}>
+      variants={{
+        rest: { backgroundColor: light ? '#ffffff' : '#2456ae', color: light ? '#102b60' : '#ffffff', y: 0, scale: 1 },
+        active: { backgroundColor: '#d94b90', color: '#ffffff', y: reduce ? 0 : -2, scale: 1 },
+        pressed: { backgroundColor: '#c83c80', color: '#ffffff', y: 0, scale: reduce ? 1 : 0.97 },
+      }}
+      transition={{ duration: reduce ? 0 : 0.22, ease: 'easeOut' }}>
       <span className="cta-label">{children}</span>
-      <span className="cta-icon" aria-hidden="true">
+      <motion.span className="cta-icon" aria-hidden="true"
+        variants={{ rest: { backgroundColor: light ? '#102b60' : '#ffffff' }, active: { backgroundColor: '#ffffff' }, pressed: { backgroundColor: '#ffffff' } }}
+        transition={{ duration: reduce ? 0 : 0.22 }}>
         <motion.span className="cta-icon-track"
           variants={{ rest: { x: 0 }, active: { x: reduce ? 0 : -39 }, pressed: { x: reduce ? 0 : -39 } }}
           transition={{ duration: reduce ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}>
           <Arrow /><Arrow />
         </motion.span>
-      </span>
+      </motion.span>
     </motion.a>
   );
 }
