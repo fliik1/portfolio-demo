@@ -18,7 +18,10 @@ export const projects = [
     { src: 'avatars/ashtag-store.png', alt: 'Логотип ASHTAG STORE с вешалкой' },
   ] },
   { id: '4', title: 'Идея в движении', category: 'Обложки', description: 'Демонстрационная обложка для публикации.', visual: 'move' },
-  { id: '5', title: 'Линия света', category: 'Визитки', description: 'Концепт визитки с выразительной типографикой.', visual: 'orbit' },
+  { id: '5', title: 'Визитки для брендов', category: 'Визитки', description: 'Два варианта оформления визиток для разных брендов.', visual: 'orbit', images: [
+    { src: 'business-cards/cutheads.png', alt: 'Визитка барбершопа CUTHEADS, лицевая и оборотная стороны' },
+    { src: 'business-cards/milana-beauty.png', alt: 'Визитка студии Milana Beauty, лицевая и оборотная стороны' },
+  ] },
 ];
 
 export const services = [
