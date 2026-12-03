@@ -69,7 +69,7 @@ function Services() {
 }
 
 function About() {
-  return <section className="about section-pad" id="about" aria-labelledby="about-title"><div className="shell about-layout"><Reveal className="about-mark" aria-hidden="true"><span>ф<span>.</span></span></Reveal><Reveal className="about-copy"><p className="eyebrow">Обо мне</p><h2 id="about-title">Идея становится<br/><em>образом.</em></h2><p>Мне нравится превращать идеи в понятную и выразительную графику. В работе я уделяю внимание композиции, цвету и деталям, чтобы дизайн решал задачу и запоминался.</p></Reveal></div></section>;
+  return <section className="about section-pad" id="about" aria-labelledby="about-title"><div className="shell about-layout"><Reveal className="about-mark" aria-hidden="true"><span>Н<span>.</span></span></Reveal><Reveal className="about-copy"><p className="eyebrow">Обо мне</p><h2 id="about-title">Идея становится<br/><em>образом.</em></h2><p>Мне нравится превращать идеи в понятную и выразительную графику. В работе я уделяю внимание композиции, цвету и деталям, чтобы дизайн решал задачу и запоминался.</p></Reveal></div></section>;
 }
 
 function ContactRow({ label, contact }) {
