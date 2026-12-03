@@ -31,11 +31,11 @@ function Header() {
 function DemoArt({ kind, hero = false }) {
   const label = { orbit: 'Аватарка «Линия света»', move: 'Баннер «Идея в движении»', point: 'Карточка сайта «Точка сборки»', rhythm: 'Аватарка «Свой ритм»', angle: 'Баннер «Новый ракурс»', forms: 'Графика «Формы и смыслы»' }[kind];
   return <div className={`demo-art art-${kind} ${hero ? 'hero-art' : ''}`} role="img" aria-label={`Демонстрационный макет: ${label}`}>
-    {kind === 'orbit' && <><span className="orbit-halo"/><span className="orbit-core">в<span>к</span></span><span className="art-tiny orbit-tiny">ВИЗИТКА / КОНЦЕПТ</span></>}
-    {kind === 'move' && <><span className="move-outline">НОВАЯ ОБЛОЖКА</span><strong>ИДЕЯ<br/>В ДВИЖЕНИИ</strong><span className="move-sun"/><span className="art-tiny move-tiny">ОБЛОЖКА / КОНЦЕПТ</span></>}
+    {kind === 'orbit' && <><span className="orbit-halo"/><span className="orbit-core">в<span>к</span></span><span className="art-tiny orbit-tiny">Визитка · концепт</span></>}
+    {kind === 'move' && <><span className="move-outline">НОВАЯ ОБЛОЖКА</span><strong>ИДЕЯ<br/>В ДВИЖЕНИИ</strong><span className="move-sun"/><span className="art-tiny move-tiny">Обложка · концепт</span></>}
     {kind === 'point' && <div className="point-window"><div className="point-head"><b>точка.</b><span>О проекте　 Каталог　 Контакты</span></div><div className="point-body"><span>СТРАНИЦА ПРОЕКТА</span><strong>Собери<br/>своё.</strong><i>Предметы для идей и жизни</i><span className="point-button">Смотреть</span></div><span className="point-arc"/></div>}
     {kind === 'rhythm' && <><span className="rhythm-ring"/><strong>свой<br/>ритм<span>.</span></strong><span className="art-tiny rhythm-tiny">ПРОСТРАНСТВО ДЛЯ СЕБЯ</span></>}
-    {kind === 'angle' && <><span className="angle-plane"/><span className="angle-line"/><strong>НОВЫЙ<br/>РАКУРС</strong><span className="art-tiny angle-tiny">СМОТРИ ШИРЕ / 2026</span></>}
+    {kind === 'angle' && <><span className="angle-plane"/><span className="angle-line"/><strong>НОВЫЙ<br/>РАКУРС</strong><span className="art-tiny angle-tiny">СМОТРИ ШИРЕ · 2026</span></>}
     {kind === 'forms' && <><span className="forms-disc"/><span className="forms-stripe"/><strong>форма<br/>смысла.</strong><span className="art-tiny forms-tiny">ВИЗУАЛЬНАЯ СЕРИЯ</span></>}
     {!hero && <span className="demo-stamp">Демо-макет</span>}
   </div>;
@@ -58,7 +58,7 @@ function ProductGallery({ images, title }) {
     </AnimatePresence>
     <button className="gallery-arrow gallery-prev" type="button" aria-label="Предыдущее фото" onClick={() => move(-1)}><ArrowIcon /></button>
     <button className="gallery-arrow gallery-next" type="button" aria-label="Следующее фото" onClick={() => move(1)}><ArrowIcon /></button>
-    <span className="gallery-count" aria-live="polite">{index + 1} / {images.length}</span>
+    <span className="gallery-count" aria-live="polite">{index + 1} из {images.length}</span>
   </div>;
 }
 
@@ -82,7 +82,7 @@ function Work() {
   return <section className="work section-pad" id="work" aria-labelledby="work-title"><div className="shell">
     <Reveal className="section-title-block"><p className="eyebrow">Демонстрационные макеты</p><h2 id="work-title">Сайт, карточки,<br/><em>обложки и визитки.</em></h2><p>Примеры направлений графического дизайна.</p></Reveal>
     <div className="filters" role="group" aria-label="Фильтр работ">{filters.map(f => <button type="button" key={f} className={filter === f ? 'filter active' : 'filter'} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}</div>
-    <motion.div className="project-grid" layout>{shown.map((project, index) => <motion.article className={`project project-${project.visual}`} key={project.id} layout initial={reduce ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: reduce ? 0 : .58, delay: reduce ? 0 : Math.min(index % 3, 2) * .09, ease }}>{project.category === 'Сайт' ? <SitePreview /> : project.images ? <ProductGallery images={project.images} title={project.title} /> : <DemoArt kind={project.visual}/>}<div className="project-meta"><span>{project.category}</span><span>Демо-макет / {project.id}</span></div><h3>{project.title}</h3><p>{project.description}</p></motion.article>)}</motion.div>
+    <motion.div className="project-grid" layout>{shown.map((project, index) => <motion.article className={`project project-${project.visual}`} key={project.id} layout initial={reduce ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: reduce ? 0 : .58, delay: reduce ? 0 : Math.min(index % 3, 2) * .09, ease }}>{project.category === 'Сайт' ? <SitePreview /> : project.images ? <ProductGallery images={project.images} title={project.title} /> : <DemoArt kind={project.visual}/>}<div className="project-meta"><span>{project.category}</span><span>Демо-макет {project.id}</span></div><h3>{project.title}</h3><p>{project.description}</p></motion.article>)}</motion.div>
   </div></section>;
 }
 
