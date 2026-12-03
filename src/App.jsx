@@ -72,14 +72,12 @@ function About() {
   return <section className="about section-pad" id="about" aria-labelledby="about-title"><div className="shell about-layout"><Reveal className="about-mark" aria-hidden="true"><span>ф<span>.</span></span></Reveal><Reveal className="about-copy"><p className="eyebrow">Обо мне</p><h2 id="about-title">Идея становится<br/><em>образом.</em></h2><p>Мне нравится превращать идеи в понятную и выразительную графику. В работе я уделяю внимание композиции, цвету и деталям, чтобы дизайн решал задачу и запоминался.</p></Reveal></div></section>;
 }
 
-function ContactRow({ label, value, type }) {
-  if (!value) return <div className="contact-row"><span>{label}</span><strong>Добавьте свою ссылку</strong><span aria-hidden="true">↗</span></div>;
-  const href = type === 'email' ? `mailto:${value}` : value;
-  return <a className="contact-row contact-link" href={href} target={type === 'email' ? undefined : '_blank'} rel={type === 'email' ? undefined : 'noopener noreferrer'}><span>{label}</span><strong>{value}</strong><span aria-hidden="true">↗</span></a>;
+function ContactRow({ label, contact }) {
+  return <a className="contact-row contact-link" href={contact.href} target="_blank" rel="noopener noreferrer"><span>{label}</span><strong>{contact.label}</strong><span aria-hidden="true">↗</span></a>;
 }
 
 function Contacts() {
-  return <section className="contacts section-pad" id="contacts" aria-labelledby="contacts-title"><div className="shell contact-layout"><Reveal><p className="eyebrow">Контакты</p><h2 id="contacts-title">Есть проект?<br/><em>Давайте обсудим.</em></h2><p className="contact-intro">Расскажите о задаче, и вместе найдём подходящий визуальный язык.</p></Reveal><Reveal className="contact-list" delay={.1}><ContactRow label="Telegram" value={contacts.telegram}/><ContactRow label="Почта" value={contacts.email} type="email"/><ContactRow label="Другая площадка" value={contacts.other}/><p className="contact-hint">Здесь появятся мои реальные контакты.</p></Reveal></div></section>;
+  return <section className="contacts section-pad" id="contacts" aria-labelledby="contacts-title"><div className="shell contact-layout"><Reveal><p className="eyebrow">Контакты</p><h2 id="contacts-title">Есть проект?<br/><em>Давайте обсудим.</em></h2><p className="contact-intro">Расскажите о задаче, и вместе найдём подходящий визуальный язык.</p></Reveal><Reveal className="contact-list" delay={.1}><ContactRow label="Telegram" contact={contacts.telegram}/><ContactRow label="ВКонтакте" contact={contacts.vk}/></Reveal></div></section>;
 }
 
 export default function App() { return <><a className="skip-link" href="#main">К содержимому</a><Header/><main id="main"><Hero/><Work/><Services/><About/><Contacts/></main><footer className="footer"><div className="shell footer-row"><a href="#top" className="footer-brand">никита портфолио<span>.</span></a><span>Графический дизайн</span><a href="#top">Наверх ↑</a></div></footer></>; }

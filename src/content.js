@@ -17,5 +17,7 @@ export const services = [
   { number: '04', title: 'Другая графика', detail: 'Для публикаций и визуальных материалов.' },
 ];
 
-// Добавьте реальные адреса: пустые поля показываются как места для ссылок.
-export const contacts = { telegram: '', email: '', other: '' };
+export const contacts = {
+  telegram: { label: '@loioog', href: 'https://t.me/loioog' },
+  vk: { label: 'vk.ru/shadhadfx19', href: 'https://vk.ru/shadhadfx19' },
+};
