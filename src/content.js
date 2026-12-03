@@ -22,8 +22,8 @@ export const projects = [
     { src: 'covers/milana-beauty.png', alt: 'Обложка MILANA BEAUTY с цветочной иллюстрацией' },
   ] },
   { id: '5', title: 'Визитки для брендов', category: 'Визитки', description: 'Два варианта оформления визиток для разных брендов.', visual: 'orbit', images: [
-    { src: 'business-cards/cutheads.png', alt: 'Визитка барбершопа CUTHEADS, лицевая и оборотная стороны' },
-    { src: 'business-cards/milana-beauty.png', alt: 'Визитка студии Milana Beauty, лицевая и оборотная стороны' },
+    { src: 'business-cards/cutheads-demo.png', alt: 'Визитка барбершопа CUTHEADS с вымышленными контактами и демо QR-кодом' },
+    { src: 'business-cards/milana-beauty-demo.png', alt: 'Визитка студии Milana Beauty с вымышленными контактами и демо QR-кодом' },
   ] },
 ];
 
