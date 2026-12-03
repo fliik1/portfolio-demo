@@ -87,7 +87,7 @@ function Work() {
 }
 
 function Services() {
-  return <section className="services section-pad" id="services" aria-labelledby="services-title"><div className="shell services-layout"><Reveal className="services-intro"><p className="eyebrow">Что я делаю</p><h2 id="services-title">Графика<br/>для ваших <em>идей.</em></h2><p>Подбираю визуальный язык под задачу, формат и площадку.</p></Reveal><div className="service-list">{services.map((item, index) => <Reveal key={item.number} delay={index * .07} className="service-item"><span className="service-number">{item.number}</span><h3>{item.title}</h3><p>{item.detail}</p><span className="service-arrow"><ArrowIcon /></span></Reveal>)}</div></div></section>;
+  return <section className="services section-pad" id="services" aria-labelledby="services-title"><div className="shell services-layout"><Reveal className="services-intro"><p className="eyebrow">Что я делаю</p><h2 id="services-title">Графика<br/>для ваших <em>идей.</em></h2><p>Подбираю визуальный язык под задачу, формат и площадку.</p></Reveal><div className="service-list">{services.map((item, index) => <Reveal key={item.number} delay={index * .07} className="service-item"><span className="service-number">{item.number}</span><h3>{item.title}</h3><p>{item.detail}</p></Reveal>)}</div></div></section>;
 }
 
 function About() {

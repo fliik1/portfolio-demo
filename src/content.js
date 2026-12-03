@@ -17,7 +17,10 @@ export const projects = [
     { src: 'avatars/cutheads.png', alt: 'Эмблема барбершопа CUTHEADS с инструментами' },
     { src: 'avatars/ashtag-store.png', alt: 'Логотип ASHTAG STORE с вешалкой' },
   ] },
-  { id: '4', title: 'Идея в движении', category: 'Обложки', description: 'Демонстрационная обложка для публикации.', visual: 'move' },
+  { id: '4', title: 'Обложки для брендов', category: 'Обложки', description: 'Две обложки с разным настроением и визуальным стилем.', visual: 'move', images: [
+    { src: 'covers/cutheads.png', alt: 'Обложка CUTHEADS в тёмных тонах с диагональным акцентом' },
+    { src: 'covers/milana-beauty.png', alt: 'Обложка MILANA BEAUTY с цветочной иллюстрацией' },
+  ] },
   { id: '5', title: 'Визитки для брендов', category: 'Визитки', description: 'Два варианта оформления визиток для разных брендов.', visual: 'orbit', images: [
     { src: 'business-cards/cutheads.png', alt: 'Визитка барбершопа CUTHEADS, лицевая и оборотная стороны' },
     { src: 'business-cards/milana-beauty.png', alt: 'Визитка студии Milana Beauty, лицевая и оборотная стороны' },
