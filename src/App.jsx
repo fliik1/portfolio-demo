@@ -40,6 +40,13 @@ function DemoArt({ kind, hero = false }) {
   </div>;
 }
 
+function SitePreview() {
+  return <div className="site-preview">
+    <div className="preview-bar" aria-hidden="true"><span/><span/><span/><b>Макет сайта</b></div>
+    <iframe src="https://fliik1.github.io/coffedemo/" title="Предпросмотр макета сайта кофейни" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" />
+  </div>;
+}
+
 function Hero() {
   const reduce = useReducedMotion();
   const fade = (delay) => ({ initial: reduce ? false : { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: reduce ? 0 : .75, delay: reduce ? 0 : delay, ease } });
@@ -60,7 +67,7 @@ function Work() {
   return <section className="work section-pad" id="work" aria-labelledby="work-title"><div className="shell">
     <Reveal className="section-title-block"><p className="eyebrow">Демонстрационные макеты</p><h2 id="work-title">Сайт, карточки,<br/><em>обложки и визитки.</em></h2><p>Примеры направлений графического дизайна.</p></Reveal>
     <div className="filters" role="group" aria-label="Фильтр работ">{filters.map(f => <button type="button" key={f} className={filter === f ? 'filter active' : 'filter'} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}</div>
-    <motion.div className="project-grid" layout>{shown.map((project, index) => <motion.article className={`project project-${project.visual}`} key={project.id} layout initial={reduce ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: reduce ? 0 : .58, delay: reduce ? 0 : Math.min(index % 3, 2) * .09, ease }}><DemoArt kind={project.visual}/><div className="project-meta"><span>{project.category}</span><span>Демо-макет / {project.id}</span></div><h3>{project.title}</h3><p>{project.description}</p></motion.article>)}</motion.div>
+    <motion.div className="project-grid" layout>{shown.map((project, index) => <motion.article className={`project project-${project.visual}`} key={project.id} layout initial={reduce ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: reduce ? 0 : .58, delay: reduce ? 0 : Math.min(index % 3, 2) * .09, ease }}>{project.category === 'Сайт' ? <SitePreview /> : <DemoArt kind={project.visual}/>}<div className="project-meta"><span>{project.category}</span><span>Демо-макет / {project.id}</span></div><h3>{project.title}</h3><p>{project.description}</p></motion.article>)}</motion.div>
   </div></section>;
 }
 
