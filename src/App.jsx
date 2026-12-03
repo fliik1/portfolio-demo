@@ -54,7 +54,7 @@ function ProductGallery({ images, title }) {
   const move = (step) => setIndex(current => (current + step + images.length) % images.length);
   return <div className="product-gallery" aria-label={`Галерея: ${title}`}>
     <AnimatePresence mode="wait" initial={false}>
-      <motion.img key={images[index].src} src={images[index].src} alt={images[index].alt} initial={reduce ? { opacity: 0 } : { opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} exit={reduce ? { opacity: 0 } : { opacity: 0, x: -14 }} transition={{ duration: reduce ? 0 : .24, ease }} />
+      <motion.img key={images[index].src} src={`${import.meta.env.BASE_URL}${images[index].src}`} alt={images[index].alt} initial={reduce ? { opacity: 0 } : { opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} exit={reduce ? { opacity: 0 } : { opacity: 0, x: -14 }} transition={{ duration: reduce ? 0 : .24, ease }} />
     </AnimatePresence>
     <button className="gallery-arrow gallery-prev" type="button" aria-label="Предыдущее фото" onClick={() => move(-1)}><ArrowIcon /></button>
     <button className="gallery-arrow gallery-next" type="button" aria-label="Следующее фото" onClick={() => move(1)}><ArrowIcon /></button>
