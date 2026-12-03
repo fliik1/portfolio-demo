@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'motion/react';
 import { profile, projects, services, skills, tools } from './content.js';
+
+const ReducedMotion = createContext(false);
 
 const nav = [
   ['Работы', '#work'],
@@ -14,7 +16,7 @@ function Arrow({ diagonal = false }) {
 }
 
 function Cta({ href, children, light = false }) {
-  const reduce = useReducedMotion();
+  const reduce = useContext(ReducedMotion);
   return (
     <motion.a className={`cta ${light ? 'cta-light' : ''}`} href={href}
       initial="rest" whileHover="active" whileFocus="active" whileTap="pressed"
@@ -39,12 +41,13 @@ function Cta({ href, children, light = false }) {
 }
 
 function Reveal({ children, className = '', delay = 0, ...props }) {
-  const reduce = useReducedMotion();
+  const reduce = useContext(ReducedMotion);
   return (
     <motion.div
       className={className}
       {...props}
       initial={reduce ? { opacity: 1 } : { opacity: 0, y: 34 }}
+      animate={reduce ? { opacity: 1, y: 0 } : undefined}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: reduce ? 0 : 0.78, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
@@ -53,23 +56,23 @@ function Reveal({ children, className = '', delay = 0, ...props }) {
 }
 
 function HeroEntrance({ children, className, as: _tag = 'div' }) {
-  const reduce = useReducedMotion();
+  const reduce = useContext(ReducedMotion);
   return <motion.div className={className} initial={reduce ? false : 'hidden'} animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.14, delayChildren: 0.12 } } }}>{children}</motion.div>;
 }
 
 function HeroItem({ children, className }) {
-  const reduce = useReducedMotion();
+  const reduce = useContext(ReducedMotion);
   return <motion.div className={className} variants={{ hidden: { opacity: 0, y: reduce ? 0 : 24 }, visible: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] } } }}>{children}</motion.div>;
 }
 
 function HeroArt() {
-  const reduce = useReducedMotion();
-  return <motion.div className="hero-art" initial={reduce ? false : { opacity: 0, scale: 0.92, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: reduce ? 0 : 1.15, delay: reduce ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}><div className="art-frame"><motion.div className="art-arc art-arc-one" animate={reduce ? undefined : { rotate: [-25, -13, -25] }} transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }} /><motion.div className="art-arc art-arc-two" animate={reduce ? undefined : { rotate: [22, 40, 22] }} transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }} /><motion.div className="art-dot" animate={reduce ? undefined : { y: [0, -13, 0], scale: [1, 1.06, 1] }} transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }} /><span className="art-label">DESIGN<br />WITH INTENT</span><span className="art-index">01 — 05</span></div></motion.div>;
+  const reduce = useContext(ReducedMotion);
+  return <motion.div className="hero-art" initial={reduce ? false : { opacity: 0, scale: 0.92, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: reduce ? 0 : 1.15, delay: reduce ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}><div className="art-frame"><motion.div className="art-arc art-arc-one" animate={reduce ? { rotate: -25, transition: { duration: 0 } } : { rotate: [-25, -13, -25] }} transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }} /><motion.div className="art-arc art-arc-two" animate={reduce ? { rotate: 22, transition: { duration: 0 } } : { rotate: [22, 40, 22] }} transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }} /><motion.div className="art-dot" animate={reduce ? { y: 0, scale: 1, transition: { duration: 0 } } : { y: [0, -13, 0], scale: [1, 1.06, 1] }} transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }} /><span className="art-label">DESIGN<br />WITH INTENT</span><span className="art-index">01 — 05</span></div></motion.div>;
 }
 
 function FadeThrough({ words }) {
   const [index, setIndex] = useState(0);
-  const reduce = useReducedMotion();
+  const reduce = useContext(ReducedMotion);
   useEffect(() => {
     if (reduce) return undefined;
     const timer = window.setInterval(() => setIndex(current => (current + 1) % words.length), 4200);
@@ -115,7 +118,20 @@ function ProjectVisual({ type }) {
 }
 
 function App() {
-  return <>
+  const systemReduced = useReducedMotion();
+  const [override, setOverride] = useState(() => localStorage.getItem('portfolio-motion'));
+  const reduce = override === null ? Boolean(systemReduced) : override === 'off';
+
+  function toggleMotion() {
+    const next = reduce ? 'on' : 'off';
+    localStorage.setItem('portfolio-motion', next);
+    setOverride(next);
+  }
+
+  return <ReducedMotion.Provider value={reduce}><MotionConfig reducedMotion={reduce ? 'always' : 'never'}><div className={reduce ? 'reduce-motion' : undefined}>
+    <button className="motion-toggle" type="button" aria-label="Анимации" aria-pressed={!reduce} onClick={toggleMotion}>
+      Анимации · {reduce ? 'выкл' : 'вкл'}
+    </button>
     <Header />
     <main id="top">
       <section className="hero shell" aria-labelledby="hero-title">
@@ -133,7 +149,7 @@ function App() {
       <section id="contact" className="contact section-pad" aria-labelledby="contact-heading"><div className="shell"><div className="eyebrow"><span>04</span> / Контакты</div><Reveal className="contact-grid"><div><h2 id="contact-heading">Есть идея?<br /><span>Давайте обсудим.</span></h2><p>Расскажите о задаче — вместе найдём подходящий формат работы.</p><Cta href={`mailto:${profile.email}?subject=Обсудить%20проект`} light>Написать письмо</Cta></div><div className="contact-side"><span className="contact-note">Демо-контакт · замените на свой</span><a className="email-link" href={`mailto:${profile.email}`}>{profile.email} <Arrow diagonal /></a><span className="contact-note">Соцсети · примеры ссылок</span><div className="socials">{profile.social.map(s => <a key={s.label} href={s.href} target="_blank" rel="noreferrer">{s.label}<Arrow diagonal /></a>)}</div></div></Reveal></div></section>
     </main>
     <footer className="footer shell"><a href="#top" className="footer-brand">{profile.initials}<span>.</span></a><span>© 2026 · Демо-портфолио</span><a href="#top">Наверх ↑</a></footer>
-  </>;
+  </div></MotionConfig></ReducedMotion.Provider>;
 }
 
 export default App;

@@ -24,3 +24,7 @@
 .project:active .visual{transform:scale(.985)}
 @media(max-width:760px){.hero-topline>div:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){.project:active .visual{transform:none}}
+
+.motion-toggle { position: fixed; right: 16px; bottom: 16px; z-index: 25; min-height: 44px; padding: 0 14px; border: 1px solid var(--blue); border-radius: 6px; background: var(--paper); color: var(--deep); cursor: pointer; font-size: 13px; font-weight: 700; }
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { transition-duration: 0s !important; }
+.reduce-motion .project:hover .visual, .reduce-motion .project:active .visual { transform: none; }
