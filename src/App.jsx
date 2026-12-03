@@ -4,6 +4,7 @@ import { contacts, filters, projects, services } from './content.js';
 
 const ease = [0.22, 1, 0.36, 1];
 const nav = [['Работы', 'work'], ['Услуги', 'services'], ['Обо мне', 'about'], ['Контакты', 'contacts']];
+const ArrowIcon = ({ up = false }) => <svg className={`arrow-icon${up ? ' arrow-icon-up' : ''}`} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 
 function Reveal({ children, className = '', delay = 0 }) {
   const reduce = useReducedMotion();
@@ -22,9 +23,9 @@ function Header() {
   return <header className="site-header"><div className="shell header-row">
     <a className="brand" href="#top" aria-label="Никита Портфолио, на главную"><span className="brand-symbol" aria-hidden="true">н.</span><span>никита<span className="brand-descriptor">портфолио</span></span></a>
     <nav className="desktop-nav" aria-label="Основная навигация">{nav.map(([title, id]) => <a href={`#${id}`} key={id}>{title}</a>)}</nav>
-    <a className="header-cta" href="#contacts">Обсудить проект <span aria-hidden="true">↗</span></a>
+    <a className="header-cta" href="#contacts">Обсудить проект <ArrowIcon /></a>
     <button className={`menu-toggle ${open ? 'is-open' : ''}`} type="button" aria-label={open ? 'Закрыть меню' : 'Открыть меню'} aria-controls="mobile-menu" aria-expanded={open} onClick={() => setOpen(v => !v)}><span/><span/></button>
-  </div><AnimatePresence>{open && <motion.nav id="mobile-menu" className="mobile-menu" aria-label="Мобильная навигация" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: reduce ? 0 : .28, ease }}>{nav.map(([title, id]) => <a href={`#${id}`} key={id} onClick={() => setOpen(false)}>{title}<span aria-hidden="true">↗</span></a>)}</motion.nav>}</AnimatePresence></header>;
+  </div><AnimatePresence>{open && <motion.nav id="mobile-menu" className="mobile-menu" aria-label="Мобильная навигация" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: reduce ? 0 : .28, ease }}>{nav.map(([title, id]) => <a href={`#${id}`} key={id} onClick={() => setOpen(false)}>{title}<ArrowIcon /></a>)}</motion.nav>}</AnimatePresence></header>;
 }
 
 function DemoArt({ kind, hero = false }) {
@@ -54,7 +55,7 @@ function Hero() {
     <motion.p className="eyebrow" {...fade(0)}>Портфолио графического дизайнера</motion.p>
     <motion.h1 id="hero-title" {...fade(.08)}>Делаю дизайн,<br/><em>который замечают.</em></motion.h1>
     <motion.p className="hero-description" {...fade(.18)}>Я занимаюсь графическим дизайном: создаю аватарки, баннеры, карточки для сайтов и другую графику для цифровых проектов. Помогаю идеям обрести узнаваемый визуальный образ.</motion.p>
-    <motion.div className="hero-actions" {...fade(.26)}><a className="button button-primary" href="#work">Смотреть работы <span aria-hidden="true">↗</span></a><a className="button button-outline" href="#contacts">Связаться со мной <span aria-hidden="true">↗</span></a></motion.div>
+    <motion.div className="hero-actions" {...fade(.26)}><a className="button button-primary" href="#work">Смотреть работы <ArrowIcon /></a><a className="button button-outline" href="#contacts">Связаться со мной <ArrowIcon /></a></motion.div>
   </div><motion.div className="hero-showcase" initial={reduce ? false : { opacity: 0, x: 34 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: reduce ? 0 : .9, delay: .16, ease }} aria-label="Примеры демонстрационных макетов">
     <div className="showcase-back"><DemoArt kind="move" hero/></div><div className="showcase-avatar"><DemoArt kind="orbit" hero/></div><div className="showcase-card"><DemoArt kind="point" hero/></div><span className="showcase-caption">Демонстрационные макеты: аватарка, баннер, карточка сайта</span>
   </motion.div></section>;
@@ -72,7 +73,7 @@ function Work() {
 }
 
 function Services() {
-  return <section className="services section-pad" id="services" aria-labelledby="services-title"><div className="shell services-layout"><Reveal className="services-intro"><p className="eyebrow">Что я делаю</p><h2 id="services-title">Графика<br/>для ваших <em>идей.</em></h2><p>Подбираю визуальный язык под задачу, формат и площадку.</p></Reveal><div className="service-list">{services.map((item, index) => <Reveal key={item.number} delay={index * .07} className="service-item"><span className="service-number">{item.number}</span><h3>{item.title}</h3><p>{item.detail}</p><span className="service-arrow" aria-hidden="true">↗</span></Reveal>)}</div></div></section>;
+  return <section className="services section-pad" id="services" aria-labelledby="services-title"><div className="shell services-layout"><Reveal className="services-intro"><p className="eyebrow">Что я делаю</p><h2 id="services-title">Графика<br/>для ваших <em>идей.</em></h2><p>Подбираю визуальный язык под задачу, формат и площадку.</p></Reveal><div className="service-list">{services.map((item, index) => <Reveal key={item.number} delay={index * .07} className="service-item"><span className="service-number">{item.number}</span><h3>{item.title}</h3><p>{item.detail}</p><span className="service-arrow"><ArrowIcon /></span></Reveal>)}</div></div></section>;
 }
 
 function About() {
@@ -80,11 +81,11 @@ function About() {
 }
 
 function ContactRow({ label, contact }) {
-  return <a className="contact-row contact-link" href={contact.href} target="_blank" rel="noopener noreferrer"><span>{label}</span><strong>{contact.label}</strong><span aria-hidden="true">↗</span></a>;
+  return <a className="contact-row contact-link" href={contact.href} target="_blank" rel="noopener noreferrer"><span>{label}</span><strong>{contact.label}</strong><ArrowIcon /></a>;
 }
 
 function Contacts() {
   return <section className="contacts section-pad" id="contacts" aria-labelledby="contacts-title"><div className="shell contact-layout"><Reveal><p className="eyebrow">Контакты</p><h2 id="contacts-title">Есть проект?<br/><em>Давайте обсудим.</em></h2><p className="contact-intro">Расскажите о задаче, и вместе найдём подходящий визуальный язык.</p></Reveal><Reveal className="contact-list" delay={.1}><ContactRow label="Telegram" contact={contacts.telegram}/><ContactRow label="ВКонтакте" contact={contacts.vk}/></Reveal></div></section>;
 }
 
-export default function App() { return <><a className="skip-link" href="#main">К содержимому</a><Header/><main id="main"><Hero/><Work/><Services/><About/><Contacts/></main><footer className="footer"><div className="shell footer-row"><a href="#top" className="footer-brand">никита портфолио<span>.</span></a><span>Графический дизайн</span><a href="#top">Наверх ↑</a></div></footer></>; }
+export default function App() { return <><a className="skip-link" href="#main">К содержимому</a><Header/><main id="main"><Hero/><Work/><Services/><About/><Contacts/></main><footer className="footer"><div className="shell footer-row"><a href="#top" className="footer-brand">никита портфолио<span>.</span></a><span>Графический дизайн</span><a className="footer-top" href="#top">Наверх <ArrowIcon up /></a></div></footer></>; }
