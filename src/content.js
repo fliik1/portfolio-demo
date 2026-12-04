@@ -11,7 +11,13 @@ export const projects = [
     { src: 'avatars/solene.png', alt: 'Solene — студия ухода за кожей' },
     { src: 'avatars/studio-arc.png', alt: 'Studio Arc — архитектурная студия' },
   ] },
-  { id: '4', title: 'Обложки для брендов', category: 'Обложки', description: 'Две обложки с разным настроением и визуальным стилем.', visual: 'move' },
+  { id: '4', title: 'Баннеры для брендов', category: 'Обложки', description: 'Пять новых баннеров для цветочной студии, барбершопа, кофейни, студии ухода и архитектурного бюро.', visual: 'move', images: [
+    { src: 'covers/marea-banner.jpg', alt: 'Баннер Marea — цветочная студия' },
+    { src: 'covers/bravo-cut-banner.jpg', alt: 'Баннер Bravo Cut — барбершоп' },
+    { src: 'covers/ember-bean-banner.jpg', alt: 'Баннер Ember & Bean — обжарка кофе' },
+    { src: 'covers/solene-banner.jpg', alt: 'Баннер Solene — студия ухода' },
+    { src: 'covers/studio-arc-banner.jpg', alt: 'Баннер Studio Arc — архитектурная студия' },
+  ] },
   { id: '5', title: 'Визитки для брендов', category: 'Визитки', description: 'Два варианта оформления визиток для разных брендов.', visual: 'orbit' },
 ];
 
