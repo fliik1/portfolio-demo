@@ -97,6 +97,7 @@ a:focus-visible,button:focus-visible{outline-color:#d84d83}
 .art-point{background:#dce9f7}
 .point-window{background:#fbfcfe;color:#18385f;box-shadow:14px 18px 30px #152b4620}
 .point-head{border-color:#d5e0ec}
+.point-head{gap:8px}.point-head .point-nav{display:flex;justify-content:flex-end;gap:clamp(4px,.6vw,9px);min-width:0;white-space:nowrap}.point-nav i{font-style:normal}
 .point-button{background:#18385f;color:#fff}
 .point-arc{background:#8db1d9}
 .art-rhythm{background:#bfd5ed;color:#173353}
@@ -137,7 +138,7 @@ a:focus-visible,button:focus-visible{outline-color:#d84d83}
 .point-body>span:first-child{font-size:clamp(11px,.7vw,12px)}
 .point-body i{font-size:clamp(12px,.9vw,13px)}
 p{text-wrap:pretty}
-@media(max-width:560px){.point-head span{font-size:12px}}
+@media(max-width:560px){.point-head .point-nav{font-size:clamp(8px,2.1vw,10px);gap:clamp(4px,1vw,7px)}.hero-art .point-head .point-nav i:not(:nth-child(2)){display:none}.hero-art .point-head .point-nav{font-size:9px}}
 
 @media(max-width:760px){.service-item{grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}.service-item h3,.service-item p{grid-column:1;grid-row:auto}}
 
