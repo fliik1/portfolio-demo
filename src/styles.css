@@ -136,6 +136,17 @@ a:focus-visible,button:focus-visible{outline-color:#d84d83}
 .art-tiny{font-size:clamp(10px,.8vw,11px)}
 .point-body>span:first-child{font-size:clamp(11px,.7vw,12px)}
 .point-body i{font-size:clamp(12px,.9vw,13px)}
+
+/* Image free portfolio presentation: keep the work list, remove every preview surface. */
+.hero{grid-template-columns:minmax(0,1fr);}
+.hero-copy{max-width:920px;}
+.project-grid{display:block;}
+.project,.project:nth-child(3n+1),.project:nth-child(3n+2){display:grid;grid-template-columns:minmax(140px,.7fr) minmax(220px,1fr) minmax(220px,1.25fr);align-items:center;gap:20px;grid-column:auto;padding:22px 0;border-top:1px solid var(--line);}
+.project-meta{border:0;margin:0;padding:0;justify-content:flex-start;}
+.project h3{margin:0;font-size:clamp(24px,2.4vw,36px);}
+.project>p{margin:0;max-width:42ch;}
+.project:last-child{border-bottom:1px solid var(--line);}
+@media(max-width:760px){.hero{display:flex;}.project,.project:nth-child(3n+1),.project:nth-child(3n+2){grid-template-columns:1fr;gap:8px;padding:20px 0;}.project-meta{justify-content:space-between;}.project h3{margin-top:4px;}}
 p{text-wrap:pretty}
 @media(max-width:560px){.point-head span{font-size:12px}}
 
