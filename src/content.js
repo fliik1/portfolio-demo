@@ -3,7 +3,6 @@ export const filters = ['Все', 'Сайт', 'Аватарки', 'Карточ�
 // Демонстрационные макеты, не выполненные заказы.
 export const projects = [
   { id: '1', title: 'Точка сборки', category: 'Сайт', description: 'Демонстрационный макет страницы сервиса.', visual: 'point' },
-  { id: '2', title: 'Кепка', category: 'Карточки товаров', description: 'Серия карточек товара для маркетплейса.', visual: 'forms' },
   { id: '3', title: 'Логотипы для брендов', category: 'Аватарки', description: 'Пять новых концепций айдентики для разных ниш бизнеса.', visual: 'orbit', images: [
     { src: 'avatars/marea.png', alt: 'Marea — цветочная студия' },
     { src: 'avatars/bravo-cut.png', alt: 'Bravo Cut — барбершоп' },
