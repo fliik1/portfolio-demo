@@ -8,14 +8,14 @@
     "build": "vite build",
     "build:offline": "vite build && node scripts/build-offline.mjs",
     "build:pages": "vite build --base=/portfolio-demo/ --outDir docs",
-    "generate:cards": "node scripts/generate-business-cards.mjs",
+    "import:cards": "node scripts/import-business-cards.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
     "@emotion/is-prop-valid": "^1.4.0",
     "@fontsource-variable/manrope": "^5.3.0",
     "motion": "^12.23.24",
-    "qrcode": "^1.5.4",
+    "pngjs": "^7.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

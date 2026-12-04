@@ -18,6 +18,28 @@ export const projects = [
     { src: 'covers/solene-banner.jpg', alt: 'Баннер Solene — студия ухода' },
     { src: 'covers/studio-arc-banner.jpg', alt: 'Баннер Studio Arc — архитектурная студия' },
   ] },
+  { id: '5', title: 'Визитки для брендов', category: 'Визитки', description: 'Пять комплектов с логотипом спереди и именем, должностью, контактами и QR-кодом сзади.', visual: 'cards', images: [
+    { brand: 'Marea', sides: [
+      { src: 'business-cards/marea-front.png', alt: 'Marea — лицевая сторона визитки с логотипом цветочной студии' },
+      { src: 'business-cards/marea-back.png', alt: 'Marea — оборот визитки Алины Соколовой, флориста-дизайнера, с контактами и QR-кодом' },
+    ] },
+    { brand: 'Bravo Cut', sides: [
+      { src: 'business-cards/bravo-cut-front.png', alt: 'Bravo Cut — лицевая сторона визитки с логотипом барбершопа' },
+      { src: 'business-cards/bravo-cut-back.png', alt: 'Bravo Cut — оборот визитки Михаила Орлова, барбера, с контактами и QR-кодом' },
+    ] },
+    { brand: 'Ember & Bean', sides: [
+      { src: 'business-cards/ember-bean-front.png', alt: 'Ember & Bean — лицевая сторона визитки с логотипом кофейни' },
+      { src: 'business-cards/ember-bean-back.png', alt: 'Ember & Bean — оборот визитки Евы Громовой, обжарщика кофе, с контактами и QR-кодом' },
+    ] },
+    { brand: 'Solene', sides: [
+      { src: 'business-cards/solene-front.png', alt: 'Solene — лицевая сторона визитки с логотипом студии ухода' },
+      { src: 'business-cards/solene-back.png', alt: 'Solene — оборот визитки Марии Беловой, мастера эстетики, с контактами и QR-кодом' },
+    ] },
+    { brand: 'Studio Arc', sides: [
+      { src: 'business-cards/studio-arc-front.png', alt: 'Studio Arc — лицевая сторона визитки с логотипом архитектурного бюро' },
+      { src: 'business-cards/studio-arc-back.png', alt: 'Studio Arc — оборот визитки Артёма Лаврова, архитектора, с контактами и QR-кодом' },
+    ] },
+  ] },
 ];
 
 export const services = [

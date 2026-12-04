@@ -150,3 +150,8 @@ p{text-wrap:pretty}
 .project-download:hover{color:#bc3f72;text-decoration-color:#bc3f72}
 .project-download svg{width:19px;height:19px;transition:transform .22s cubic-bezier(.22,1,.36,1)}
 .project-download:hover svg{transform:translateY(2px)}
+.project.project-cards{grid-column:span 12;padding-top:0}
+.project-cards .business-card-side img{transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease}
+.project-cards .business-card-side:hover img{transform:translateY(-2px);box-shadow:0 14px 28px #152b4630}
+@media(max-width:760px){.project.project-cards{grid-column:span 2}}
+@media(max-width:560px){.project.project-cards{grid-column:1}}
