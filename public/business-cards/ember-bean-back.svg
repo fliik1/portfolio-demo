@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 600" role="img" aria-labelledby="title">
+  <title id="title">EMBER & BEAN — оборотная сторона визитки, демонстрационные контакты</title>
+  <rect width="1050" height="600" rx="24" fill="#faf7f1"/>
+  <rect x="20" y="20" width="1010" height="560" rx="16" fill="none" stroke="#d9d2c8" stroke-width="2"/>
+  <rect x="52" y="62" width="52" height="4" rx="2" fill="#b76c36"/>
+  <text x="52" y="119" fill="#1e2d40" font-family="Arial,sans-serif" font-size="31" font-weight="700" letter-spacing="1">EMBER & BEAN</text>
+  <text x="52" y="151" fill="#657286" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">ОБЖАРКА КОФЕ</text>
+  <text x="52" y="223" fill="#1e2d40" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">ТЕЛЕФОН</text>
+  <text x="52" y="257" fill="#29394f" font-family="Arial,sans-serif" font-size="25">+7 (000) 000-00-03</text>
+  <text x="52" y="316" fill="#1e2d40" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">ПОЧТА</text>
+  <text x="52" y="350" fill="#29394f" font-family="Arial,sans-serif" font-size="22">hello@emberbean.example</text>
+  <text x="52" y="409" fill="#1e2d40" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">ВКОНТАКТЕ</text>
+  <text x="52" y="443" fill="#29394f" font-family="Arial,sans-serif" font-size="22">@emberbean_demo</text>
+  <text x="52" y="526" fill="#8a929d" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">ДЕМО-КОНТАКТЫ · ДАННЫЕ ВЫМЫШЛЕНЫ</text>
+  <image href="../qr/ember-bean.svg" x="793" y="194" width="188" height="188"/>
+  <text x="887" y="414" text-anchor="middle" fill="#34465d" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">СКАНИРУЙТЕ QR</text>
+  <text x="887" y="438" text-anchor="middle" fill="#87909a" font-family="Arial,sans-serif" font-size="12">ДЕМО-АДРЕС</text>
+</svg>

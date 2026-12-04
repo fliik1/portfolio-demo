@@ -65,14 +65,14 @@ function SitePreview() {
 
 function ProductGallery({ images, title }) {
   const [index, setIndex] = useState(0);
-  const enabled = true;
+  const reducedMotion = useReducedMotion();
   const move = (step) => setIndex(current => (current + step + images.length) % images.length);
-  return <div className="product-gallery" aria-label={`Галерея: ${title}`}>
+  return <div className="product-gallery" role="group" aria-roledescription="карусель" aria-label={`Галерея: ${title}`}>
     <div className="gallery-media"><AnimatePresence mode="wait" initial={false}>
-      <motion.img key={images[index].src} src={`${import.meta.env.BASE_URL}${images[index].src}`} alt={images[index].alt} initial={enabled ? { opacity: 0, x: 10 } : false} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: enabled ? -10 : 0 }} transition={{ duration: enabled ? .24 : 0, ease }} />
+      <motion.img key={images[index].src} src={`${import.meta.env.BASE_URL}${images[index].src}`} alt={images[index].alt} initial={reducedMotion ? false : { opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: reducedMotion ? 0 : -10 }} transition={{ duration: reducedMotion ? 0 : .24, ease }} />
     </AnimatePresence></div>
-    <button className="gallery-arrow gallery-prev" type="button" aria-label="Предыдущее фото" onClick={() => move(-1)}><ArrowIcon /></button>
-    <button className="gallery-arrow gallery-next" type="button" aria-label="Следующее фото" onClick={() => move(1)}><ArrowIcon /></button>
+    <button className="gallery-arrow gallery-prev" type="button" aria-label="Предыдущее изображение" onClick={() => move(-1)}><ArrowIcon /></button>
+    <button className="gallery-arrow gallery-next" type="button" aria-label="Следующее изображение" onClick={() => move(1)}><ArrowIcon /></button>
     <span className="gallery-count" aria-live="polite">{index + 1} из {images.length}</span>
   </div>;
 }
