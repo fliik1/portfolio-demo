@@ -4,11 +4,7 @@ export const filters = ['Все', 'Сайт', 'Аватарки', 'Карточ�
 export const projects = [
   { id: '1', title: 'Точка сборки', category: 'Сайт', description: 'Демонстрационный макет страницы сервиса.', visual: 'point' },
   { id: '2', title: 'Кепка', category: 'Карточки товаров', description: 'Серия карточек товара для маркетплейса.', visual: 'forms' },
-  { id: '3', title: 'Логотипы для брендов', category: 'Аватарки', description: 'Три графических образа для профилей и страниц брендов.', visual: 'orbit', images: [
-    { src: 'avatars/mila-beauty.png', alt: 'Монограмма MILA BEAUTY с цветочным знаком' },
-    { src: 'avatars/cutheads.png', alt: 'Эмблема барбершопа CUTHEADS с инструментами' },
-    { src: 'avatars/ashtag-store.png', alt: 'Логотип ASHTAG STORE с вешалкой' },
-  ] },
+  { id: '3', title: 'Логотипы для брендов', category: 'Аватарки', description: 'Графические образы для профилей и страниц брендов.', visual: 'orbit' },
   { id: '4', title: 'Обложки для брендов', category: 'Обложки', description: 'Две обложки с разным настроением и визуальным стилем.', visual: 'move' },
   { id: '5', title: 'Визитки для брендов', category: 'Визитки', description: 'Два варианта оформления визиток для разных брендов.', visual: 'orbit' },
 ];
