@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-labelledby="title">
+  <title id="title">Vela — студия ухода</title>
+  <rect width="640" height="520" fill="#53614d"/>
+  <g fill="none" stroke="#f0eee3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M320 249c-75-43-91-102-78-151 50 22 82 66 78 151Zm0 0c6-85 51-139 116-158-3 72-44 133-116 158Zm0 0c-3 39-2 72 3 102"/>
+    <path d="M242 98c29 31 51 77 63 130m131-120c-42 22-81 67-111 128" stroke-width="2"/>
+  </g>
+  <text x="320" y="405" text-anchor="middle" fill="#f5f3e8" font-family="Arial,sans-serif" font-weight="500" font-size="68" letter-spacing="16">VELA</text>
+  <text x="320" y="454" text-anchor="middle" fill="#d7ddce" font-family="Arial,sans-serif" font-size="17" letter-spacing="9">СТУДИЯ УХОДА</text>
+</svg>

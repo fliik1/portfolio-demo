@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-labelledby="title">
+  <title id="title">Luné — цветочная студия</title>
+  <rect width="640" height="520" fill="#542d32"/>
+  <g fill="none" stroke="#e9c2b9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M320 180c-12-52 3-87 27-118 22 42 17 81-27 118Zm0 0c-44-35-81-37-120-24 20 44 61 58 120 24Zm0 0c24-46 61-64 105-67-2 48-38 78-105 67Zm0 0c-38 10-63 39-77 80m77-80c44 14 66 44 74 84m-74-84c-7 54-3 100 8 142"/>
+    <path d="M320 322c-10 26-25 43-48 59m48-59c12 30 30 46 53 60" stroke-width="2"/>
+  </g>
+  <text x="320" y="432" text-anchor="middle" fill="#fff4ef" font-family="Georgia,serif" font-size="76" letter-spacing="18">LUNÉ</text>
+  <text x="320" y="474" text-anchor="middle" fill="#e9c2b9" font-family="Arial,sans-serif" font-size="16" letter-spacing="8">ЦВЕТОЧНАЯ СТУДИЯ</text>
+</svg>
