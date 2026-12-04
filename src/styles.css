@@ -35,3 +35,118 @@ a:hover .arrow-icon,a:focus-visible .arrow-icon,.service-item:hover .arrow-icon{
 .gallery-count{position:absolute;right:50%;bottom:12px;z-index:2;transform:translateX(50%);background:#4a3027d9;color:#fff4e8;border-radius:100px;padding:8px 12px;font-size:11px;font-weight:700;letter-spacing:.08em}
 @media(max-width:560px){.gallery-arrow{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){.gallery-arrow{transition:none}.gallery-arrow:hover{transform:none}}
+
+/* Cool portfolio surfaces; the warm colours inside the photographed projects stay intact. */
+:root{color:#152b46;background:#fbfcfe;--ink:#152b46;--brown:#18385f;--caramel:#d84d83;--cream:#fbfcfe;--line:#d8e2ee;--muted:#526b86;--radius:24px}
+::selection{background:#f5d1e0;color:#152b46}
+a:focus-visible,button:focus-visible{outline-color:#d84d83}
+.skip-link{background:#fff;color:#152b46;box-shadow:0 6px 20px #152b461c}
+.site-header{background:#102a49;color:#fff;border-color:#29486c}
+.brand-symbol{background:#f3c7d9;color:#18385f}
+.desktop-nav a:hover,.header-cta:hover{color:#f397b8}
+.hero .eyebrow,.section-title-block .eyebrow,.services .eyebrow,.about .eyebrow{color:#315d92}
+.hero h1 em,.section-title-block h2 em,.services h2 em,.about h2 em{color:#bc3f72}
+.contacts h2 em{color:#f29cbb}
+.hero-description,.section-title-block>p:last-child,.services-intro>p:last-child{color:#526b86}
+.button-primary{background:#18385f;color:#fff}
+.button-primary:hover{background:#285889}
+.button-outline{border-color:#18385f;color:#18385f}
+.button-outline:hover{background:#eef4fb}
+.hero-showcase:before{background:#e8f0fa}
+.showcase-back,.showcase-avatar,.showcase-card{box-shadow:0 20px 44px #152b4622}
+.work{background:#f3f7fc}
+.filters .filter{border-color:#b8c9dd;color:#26476d}
+.filters .filter:hover{background:#e7eff9}
+.filters .filter.active{background:#18385f;border-color:#18385f;color:#fff}
+.project-meta{border-color:#d5e0ec;color:#536d89}
+.project>p{color:#526b86}
+.services{background:#eaf1f8}
+.service-list,.service-item{border-color:#c3d2e2}
+.service-item p{color:#526b86}
+.service-number{color:#496d98}
+.about{background:#fbfcfe}
+.about-mark{background:#2f669d}
+.about-mark>span{color:#f3f7fc}
+.about-mark>span span{color:#f4a1bf}
+.contacts{background:#102a49;color:#fff}
+.contacts .eyebrow{color:#f29cbb}
+.contact-intro{color:#d4e0ee}
+.contact-list{border-color:#476382}
+.contact-row{border-color:#476382}
+.contact-row>span:first-child{color:#c1d2e4}
+.contact-row strong{color:#f4f8fc}
+.contact-link:hover strong{color:#f29cbb}
+.footer{background:#0b1f37;color:#c5d5e7}
+.footer-brand{color:#f4f8fc}
+.footer-brand span{color:#f29cbb}
+.footer-row a:last-child:hover{color:#fff}
+.mobile-menu{background:#102a49;box-shadow:0 15px 25px #0b1f3740}
+.mobile-menu a{border-color:#29486c}
+.menu-toggle{border-color:#6f88a5}
+.menu-toggle span{background:#f4f8fc}
+.site-preview{border-color:#d5e0ec;background:#102a49;box-shadow:0 12px 30px #152b4617}
+.preview-bar{background:#102a49;color:#f4f8fc}
+.preview-bar>span{background:#ef9cbb}
+.gallery-media{background:#e8f0fa}
+.gallery-arrow{background:#18385fdc;color:#fff}
+.gallery-arrow:hover{background:#285889}
+.gallery-count{background:#18385fdc;color:#fff}
+
+/* The demo artwork follows the portfolio palette; client artwork remains untouched. */
+.art-orbit{background:#3472ad;color:#f7faff}
+.orbit-halo{border-color:#e8f1fb;box-shadow:0 0 0 22px #9dbfe0,0 0 0 24px #e8f1fb}
+.orbit-core span{color:#132d4f}
+.art-move{background:#15375f;color:#f5f8fd}
+.move-sun{background:#78a6d2;box-shadow:0 0 0 28px #78a6d238}
+.art-point{background:#dce9f7}
+.point-window{background:#fbfcfe;color:#18385f;box-shadow:14px 18px 30px #152b4620}
+.point-head{border-color:#d5e0ec}
+.point-button{background:#18385f;color:#fff}
+.point-arc{background:#8db1d9}
+.art-rhythm{background:#bfd5ed;color:#173353}
+.rhythm-ring{border-color:#3979b4;box-shadow:0 0 0 2px #173353}
+.art-rhythm strong span{color:#d84d83}
+.art-angle{background:#285d94;color:#f5f8fd}
+.angle-plane{background:#93b5da}
+.angle-line{background:#f1a0bd}
+.art-forms{background:#e4edf8;color:#18385f}
+.forms-disc{background:#91b5db}
+.forms-stripe{background:#2f669d}
+.art-forms strong{color:#f7faff}
+.forms-tiny{color:#18385f}
+
+.button{gap:16px;transition:background .22s,color .22s,border-color .22s}
+.button:hover{transform:none}
+.button:active{transform:scale(.985)}
+.button-arrow{position:relative;display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;overflow:hidden;border-radius:50%;background:#f4d0df;color:#b8396d;transition:background .2s,color .2s}
+.button-arrow .arrow-icon{position:absolute;width:18px;height:18px;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .18s}
+.button-arrow .arrow-icon:first-child{transform:translateX(-22px);opacity:0}
+.button-arrow .arrow-icon:last-child{transform:translateX(0);opacity:1}
+.button:hover .button-arrow{background:#d84d83;color:#fff}
+.button:hover .button-arrow .arrow-icon:first-child{transform:translateX(0);opacity:1}
+.button:hover .button-arrow .arrow-icon:last-child{transform:translateX(22px);opacity:0}
+.button-outline .button-arrow{background:#eaf1f8;color:#315d92}
+.button-outline:hover .button-arrow{background:#dce8f5;color:#18385f}
+.project .demo-art{transition:transform .36s cubic-bezier(.22,1,.36,1),box-shadow .36s ease}
+.project:hover .demo-art{transform:translateY(-2px)}
+.gallery-media>img{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.project:hover .gallery-media>img{transform:scale(1.02)}
+.contact-row .arrow-icon{color:#f29cbb}
+.motion-toggle{display:inline-flex;align-items:center;gap:8px;padding:8px 0;border:0;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer;transition:color .18s}
+.motion-toggle:hover{color:#f29cbb}
+.motion-toggle-dot{width:8px;height:8px;border-radius:50%;background:#ed8eaf;box-shadow:0 0 0 3px #ed8eaf28}
+.motion-toggle[aria-pressed="false"] .motion-toggle-dot{background:#92a5ba;box-shadow:0 0 0 3px #92a5ba28}
+.footer-row{flex-wrap:wrap}
+html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){html[data-motion="on"]{scroll-behavior:smooth}html[data-motion="on"] *,html[data-motion="on"] *::before,html[data-motion="on"] *::after{animation-duration:.55s!important;transition-duration:.24s!important}}
+@media(max-width:760px){.footer-row{justify-content:space-between}.motion-toggle{order:3}.footer-top{order:4}}
+@media(max-width:560px){.footer-row{gap:14px}.footer-brand{font-size:23px}.motion-toggle{font-size:11px}.showcase-back{width:75%;right:3%;transform:rotate(4deg)}.showcase-card{width:70%;right:4%;transform:rotate(-3deg)}.about-mark{transform:rotate(-8deg) scale(.96)}}
+@media(prefers-reduced-motion:reduce){.button:active{transform:none}.project:hover .demo-art,.project:hover .gallery-media>img{transform:none}}
+.brand-descriptor{font-size:11px}
+.hero-art .art-tiny{display:none}
+.orbit-core span{color:#f3f7fc}
+.art-tiny{font-size:clamp(10px,.8vw,11px)}
+.point-body>span:first-child{font-size:clamp(11px,.7vw,12px)}
+.point-body i{font-size:clamp(12px,.9vw,13px)}
+p{text-wrap:pretty}
+@media(max-width:560px){.point-head span{font-size:12px}}
