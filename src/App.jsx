@@ -1,11 +1,27 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { contacts, filters, projects, services } from './content.js';
 
 const ease = [0.22, 1, 0.36, 1];
 const nav = [['Работы', 'work'], ['Услуги', 'services'], ['Обо мне', 'about'], ['Контакты', 'contacts']];
 const ArrowIcon = ({ up = false }) => <svg className={`arrow-icon${up ? ' arrow-icon-up' : ''}`} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 const ButtonArrow = () => <span className="button-arrow" aria-hidden="true"><ArrowIcon/><ArrowIcon/></span>;
+
+function LogoGallery({ images, title }) {
+  const [index, setIndex] = useState(0);
+  const reducedMotion = useReducedMotion();
+  const change = (step) => setIndex(current => (current + step + images.length) % images.length);
+  return <div className="logo-gallery" role="group" aria-roledescription="карусель" aria-label={`${title}, ${images.length} логотипов`}>
+    <div className="logo-gallery-frame" aria-live="polite" aria-atomic="true">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.img key={images[index].src} src={`${import.meta.env.BASE_URL}${images[index].src}`} alt={images[index].alt} initial={reducedMotion ? false : { opacity: 0, scale: .99 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: reducedMotion ? 0 : .28, ease }} />
+      </AnimatePresence>
+      <button className="gallery-arrow gallery-prev" type="button" aria-label="Предыдущий логотип" onClick={() => change(-1)}><ArrowIcon /></button>
+      <button className="gallery-arrow gallery-next" type="button" aria-label="Следующий логотип" onClick={() => change(1)}><ArrowIcon /></button>
+    </div>
+    <span className="gallery-count" aria-label={`Логотип ${index + 1} из ${images.length}`}>{String(index + 1).padStart(2, '0')} <span aria-hidden="true">/</span> {String(images.length).padStart(2, '0')}</span>
+  </div>;
+}
 
 function Reveal({ children, className = '', delay = 0 }) {
   const enabled = true;
@@ -60,7 +76,7 @@ function Work() {
   return <section className="work section-pad" id="work" aria-labelledby="work-title"><div className="shell">
     <Reveal className="section-title-block"><h2 id="work-title">Сайт, карточки,<br/><em>обложки и визитки.</em></h2><p>Примеры направлений графического дизайна.</p></Reveal>
     <div className="filters" role="group" aria-label="Фильтр работ">{filters.map(f => <button type="button" key={f} className={filter === f ? 'filter active' : 'filter'} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}</div>
-    <motion.div className="project-grid" layout>{shown.map((project, index) => <motion.article className="project" key={project.id} layout initial={enabled ? { opacity: 0, y: 18 } : false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: enabled ? .5 : 0, delay: enabled ? Math.min(index % 3, 2) * .07 : 0, ease }}><div className="project-meta"><span>{project.category}</span><span>Демо-макет {project.id}</span></div><h3>{project.title}</h3><p>{project.description}</p></motion.article>)}</motion.div>
+    <motion.div className="project-grid" layout>{shown.map((project, index) => <motion.article className={`project${project.images ? ' project-with-gallery' : ''}`} key={project.id} layout initial={enabled ? { opacity: 0, y: 18 } : false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: enabled ? .5 : 0, delay: enabled ? Math.min(index % 3, 2) * .07 : 0, ease }}>{project.images && <LogoGallery images={project.images} title={project.title}/>}<div className="project-meta"><span>{project.category}</span><span>Демо-макет {project.id}</span></div><h3>{project.title}</h3><p>{project.description}</p></motion.article>)}</motion.div>
   </div></section>;
 }
 

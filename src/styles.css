@@ -147,6 +147,23 @@ a:focus-visible,button:focus-visible{outline-color:#d84d83}
 .project>p{margin:0;max-width:42ch;}
 .project:last-child{border-bottom:1px solid var(--line);}
 @media(max-width:760px){.hero{display:flex;}.project,.project:nth-child(3n+1),.project:nth-child(3n+2){grid-template-columns:1fr;gap:8px;padding:20px 0;}.project-meta{justify-content:space-between;}.project h3{margin-top:4px;}}
+
+.project-with-gallery{grid-template-columns:1fr;}
+.logo-gallery{grid-column:1/-1;width:100%;margin:2px auto 15px;}
+.logo-gallery-frame{position:relative;width:min(100%,860px);aspect-ratio:1.28;margin:0 auto;overflow:hidden;background:transparent;}
+.logo-gallery-frame>img{display:block;width:100%;height:100%;object-fit:contain;clip-path:inset(.9%);}
+.logo-gallery .gallery-arrow{position:absolute;top:50%;bottom:auto;transform:translateY(-50%);width:48px;height:48px;border:1px solid #d5e0ec;border-radius:50%;background:#fff;color:#18385f;box-shadow:0 3px 14px #18385f1c;display:grid;place-items:center;cursor:pointer;transition:background .22s ease,color .22s ease,transform .28s cubic-bezier(.22,1,.36,1),box-shadow .22s ease;}
+.logo-gallery .gallery-prev{left:14px;}
+.logo-gallery .gallery-next{right:14px;}
+.logo-gallery .gallery-prev .arrow-icon{transform:rotate(180deg);transition:transform .28s cubic-bezier(.22,1,.36,1);}
+.logo-gallery .gallery-next .arrow-icon{transition:transform .28s cubic-bezier(.22,1,.36,1);}
+.logo-gallery .gallery-arrow:hover{transform:translateY(-50%) scale(1.05);background:#18385f;color:#fff;box-shadow:0 6px 18px #18385f32;}
+.logo-gallery .gallery-prev:hover .arrow-icon{transform:rotate(180deg) translateX(3px);}
+.logo-gallery .gallery-next:hover .arrow-icon{transform:translateX(3px);}
+.logo-gallery .gallery-arrow:active{transform:translateY(-50%) scale(.96);}
+.logo-gallery .gallery-count{position:static;display:block;width:max-content;margin:11px auto 0;padding:0;background:none;color:#536d89;border-radius:0;font-size:12px;letter-spacing:.1em;transform:none;}
+.logo-gallery .gallery-count span{padding:0 6px;color:#d84d83;}
+@media(max-width:560px){.logo-gallery-frame{aspect-ratio:1.2;}.logo-gallery .gallery-arrow{width:44px;height:44px;}.logo-gallery .gallery-prev{left:8px;}.logo-gallery .gallery-next{right:8px;}}
 p{text-wrap:pretty}
 @media(max-width:560px){.point-head span{font-size:12px}}
 

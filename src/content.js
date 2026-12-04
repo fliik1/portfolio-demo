@@ -4,7 +4,13 @@ export const filters = ['Все', 'Сайт', 'Аватарки', 'Карточ�
 export const projects = [
   { id: '1', title: 'Точка сборки', category: 'Сайт', description: 'Демонстрационный макет страницы сервиса.', visual: 'point' },
   { id: '2', title: 'Кепка', category: 'Карточки товаров', description: 'Серия карточек товара для маркетплейса.', visual: 'forms' },
-  { id: '3', title: 'Логотипы для брендов', category: 'Аватарки', description: 'Графические образы для профилей и страниц брендов.', visual: 'orbit' },
+  { id: '3', title: 'Логотипы для брендов', category: 'Аватарки', description: 'Графические образы для профилей и страниц брендов.', visual: 'orbit', images: [
+    { src: 'avatars/lune.png', alt: 'Luné — цветочная студия' },
+    { src: 'avatars/northline.png', alt: 'Northline — барбершоп' },
+    { src: 'avatars/moka.png', alt: 'Moka — кофейня' },
+    { src: 'avatars/vela.png', alt: 'Vela — студия ухода' },
+    { src: 'avatars/vecto.png', alt: 'Vecto — архитектурное бюро' },
+  ] },
   { id: '4', title: 'Обложки для брендов', category: 'Обложки', description: 'Две обложки с разным настроением и визуальным стилем.', visual: 'move' },
   { id: '5', title: 'Визитки для брендов', category: 'Визитки', description: 'Два варианта оформления визиток для разных брендов.', visual: 'orbit' },
 ];
