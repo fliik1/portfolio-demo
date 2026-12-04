@@ -1,21 +1,19 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { contacts, filters, projects, services } from './content.js';
 
 const ease = [0.22, 1, 0.36, 1];
 const nav = [['Работы', 'work'], ['Услуги', 'services'], ['Обо мне', 'about'], ['Контакты', 'contacts']];
-const MotionSettings = createContext({ enabled: true, toggle: () => {} });
-const useMotionSettings = () => useContext(MotionSettings);
 const ArrowIcon = ({ up = false }) => <svg className={`arrow-icon${up ? ' arrow-icon-up' : ''}`} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 const ButtonArrow = () => <span className="button-arrow" aria-hidden="true"><ArrowIcon/><ArrowIcon/></span>;
 
 function Reveal({ children, className = '', delay = 0 }) {
-  const { enabled } = useMotionSettings();
+  const enabled = true;
   return <motion.div className={className} initial={enabled ? { opacity: 0, y: 18 } : false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .13 }} transition={{ duration: enabled ? .58 : 0, delay: enabled ? delay : 0, ease }}>{children}</motion.div>;
 }
 
 function FadeThroughHeadline() {
-  const { enabled } = useMotionSettings();
+  const enabled = true;
   const [phrase, setPhrase] = useState(0);
   useEffect(() => {
     if (!enabled || phrase > 0) return;
@@ -30,7 +28,7 @@ function FadeThroughHeadline() {
 
 function Header() {
   const [open, setOpen] = useState(false);
-  const { enabled } = useMotionSettings();
+  const enabled = true;
   useEffect(() => {
     if (!open) return;
     const onKey = (event) => { if (event.key === 'Escape') setOpen(false); };
@@ -67,7 +65,7 @@ function SitePreview() {
 
 function ProductGallery({ images, title }) {
   const [index, setIndex] = useState(0);
-  const { enabled } = useMotionSettings();
+  const enabled = true;
   const move = (step) => setIndex(current => (current + step + images.length) % images.length);
   return <div className="product-gallery" aria-label={`Галерея: ${title}`}>
     <div className="gallery-media"><AnimatePresence mode="wait" initial={false}>
@@ -80,7 +78,7 @@ function ProductGallery({ images, title }) {
 }
 
 function Hero() {
-  const { enabled } = useMotionSettings();
+  const enabled = true;
   const fade = (delay) => ({ initial: enabled ? { opacity: 0, y: 20 } : false, animate: { opacity: 1, y: 0 }, transition: { duration: enabled ? .68 : 0, delay: enabled ? delay : 0, ease } });
   return <section className="hero shell" id="top" aria-labelledby="hero-title"><div className="hero-copy">
     <motion.h1 id="hero-title" {...fade(0)}>Делаю дизайн,<br/><FadeThroughHeadline/></motion.h1>
@@ -93,7 +91,7 @@ function Hero() {
 
 function Work() {
   const [filter, setFilter] = useState('Все');
-  const { enabled } = useMotionSettings();
+  const enabled = true;
   const shown = filter === 'Все' ? projects : projects.filter(p => p.category === filter);
   return <section className="work section-pad" id="work" aria-labelledby="work-title"><div className="shell">
     <Reveal className="section-title-block"><h2 id="work-title">Сайт, карточки,<br/><em>обложки и визитки.</em></h2><p>Примеры направлений графического дизайна.</p></Reveal>
@@ -119,20 +117,5 @@ function Contacts() {
 }
 
 export default function App() {
-  const systemPrefersReducedMotion = useReducedMotion();
-  const [preference, setPreference] = useState(null);
-  const enabled = preference ?? !systemPrefersReducedMotion;
-  useEffect(() => {
-    const saved = window.localStorage.getItem('portfolio-motion');
-    if (saved === 'on' || saved === 'off') setPreference(saved === 'on');
-  }, []);
-  useEffect(() => {
-    document.documentElement.dataset.motion = enabled ? 'on' : 'off';
-  }, [enabled]);
-  const toggle = () => {
-    const next = !enabled;
-    window.localStorage.setItem('portfolio-motion', next ? 'on' : 'off');
-    setPreference(next);
-  };
-  return <MotionSettings.Provider value={{ enabled, toggle }}><a className="skip-link" href="#main">К содержимому</a><Header/><main id="main"><Hero/><Work/><Services/><About/><Contacts/></main><footer className="footer"><div className="shell footer-row"><a href="#top" className="footer-brand">никита портфолио<span>.</span></a><span>Графический дизайн</span><button className="motion-toggle" type="button" aria-label={enabled ? 'Выключить анимации' : 'Включить анимации'} aria-pressed={enabled} onClick={toggle}><span className="motion-toggle-dot" aria-hidden="true"/>{enabled ? 'Анимации включены' : 'Анимации выключены'}</button><a className="footer-top" href="#top">Наверх <ArrowIcon up /></a></div></footer></MotionSettings.Provider>;
+  return <><a className="skip-link" href="#main">К содержимому</a><Header/><main id="main"><Hero/><Work/><Services/><About/><Contacts/></main><footer className="footer"><div className="shell footer-row"><a href="#top" className="footer-brand">никита портфолио<span>.</span></a><span>Графический дизайн</span><a className="footer-top" href="#top">Наверх <ArrowIcon up /></a></div></footer></>;
 }
