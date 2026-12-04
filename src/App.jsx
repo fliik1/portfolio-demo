@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { contacts, filters, projects, services } from './content.js';
 
 const ease = [0.22, 1, 0.36, 1];
