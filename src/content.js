@@ -4,12 +4,12 @@ export const filters = ['Все', 'Сайт', 'Аватарки', 'Карточ�
 export const projects = [
   { id: '1', title: 'Точка сборки', category: 'Сайт', description: 'Демонстрационный макет страницы сервиса.', visual: 'point' },
   { id: '2', title: 'Кепка', category: 'Карточки товаров', description: 'Серия карточек товара для маркетплейса.', visual: 'forms' },
-  { id: '3', title: 'Логотипы для брендов', category: 'Аватарки', description: 'Пять векторных концепций для разных направлений бизнеса.', visual: 'orbit', images: [
-    { src: 'avatars/lune.svg', alt: 'Luné — цветочная студия, ботанический знак' },
-    { src: 'avatars/northline.svg', alt: 'Northline — барбершоп, монограмма' },
-    { src: 'avatars/moka.svg', alt: 'Moka — кофейня, знак чашки и кофейного зерна' },
-    { src: 'avatars/vela.svg', alt: 'Vela — студия ухода, знак листа' },
-    { src: 'avatars/vecto.svg', alt: 'Vecto — архитектурное бюро, геометрический знак' },
+  { id: '3', title: 'Логотипы для брендов', category: 'Аватарки', description: 'Пять новых концепций айдентики для разных ниш бизнеса.', visual: 'orbit', images: [
+    { src: 'avatars/marea.png', alt: 'Marea — цветочная студия' },
+    { src: 'avatars/bravo-cut.png', alt: 'Bravo Cut — барбершоп' },
+    { src: 'avatars/ember-bean.png', alt: 'Ember & Bean — кофейня и обжарка' },
+    { src: 'avatars/solene.png', alt: 'Solene — студия ухода за кожей' },
+    { src: 'avatars/studio-arc.png', alt: 'Studio Arc — архитектурная студия' },
   ] },
   { id: '4', title: 'Обложки для брендов', category: 'Обложки', description: 'Две обложки с разным настроением и визуальным стилем.', visual: 'move' },
   { id: '5', title: 'Визитки для брендов', category: 'Визитки', description: 'Два варианта оформления визиток для разных брендов.', visual: 'orbit' },
