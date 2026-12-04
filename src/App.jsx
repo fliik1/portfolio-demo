@@ -66,14 +66,20 @@ function SitePreview() {
 function ProductGallery({ images, title }) {
   const [index, setIndex] = useState(0);
   const reducedMotion = useReducedMotion();
+  const active = images[index];
   const move = (step) => setIndex(current => (current + step + images.length) % images.length);
   return <div className="product-gallery" role="group" aria-roledescription="карусель" aria-label={`Галерея: ${title}`}>
     <div className="gallery-media"><AnimatePresence mode="wait" initial={false}>
-      <motion.img key={images[index].src} src={`${import.meta.env.BASE_URL}${images[index].src}`} alt={images[index].alt} initial={reducedMotion ? false : { opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: reducedMotion ? 0 : -10 }} transition={{ duration: reducedMotion ? 0 : .24, ease }} />
+      {active.sides ? <motion.div className="card-sides" key={active.brand} initial={reducedMotion ? false : { opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: reducedMotion ? 0 : -10 }} transition={{ duration: reducedMotion ? 0 : .24, ease }}>
+        {active.sides.map((side, sideIndex) => <figure className="business-card-side" key={side.src}>
+          <img src={`${import.meta.env.BASE_URL}${side.src}`} alt={side.alt} />
+          <figcaption>{sideIndex === 0 ? 'Лицевая сторона' : 'Оборотная сторона'}</figcaption>
+        </figure>)}
+      </motion.div> : <motion.img key={active.src} src={`${import.meta.env.BASE_URL}${active.src}`} alt={active.alt} initial={reducedMotion ? false : { opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: reducedMotion ? 0 : -10 }} transition={{ duration: reducedMotion ? 0 : .24, ease }} />}
     </AnimatePresence></div>
-    <button className="gallery-arrow gallery-prev" type="button" aria-label="Предыдущее изображение" onClick={() => move(-1)}><ArrowIcon /></button>
-    <button className="gallery-arrow gallery-next" type="button" aria-label="Следующее изображение" onClick={() => move(1)}><ArrowIcon /></button>
-    <span className="gallery-count" aria-live="polite">{index + 1} из {images.length}</span>
+    <button className="gallery-arrow gallery-prev" type="button" aria-label={`Предыдущий ${active.brand ? 'бренд визитки' : 'макет'}`} onClick={() => move(-1)}><ArrowIcon /></button>
+    <button className="gallery-arrow gallery-next" type="button" aria-label={`Следующий ${active.brand ? 'бренд визитки' : 'макет'}`} onClick={() => move(1)}><ArrowIcon /></button>
+    <span className="gallery-count" aria-live="polite">{active.brand ? `${active.brand} · ` : ''}{index + 1} из {images.length}</span>
   </div>;
 }
 

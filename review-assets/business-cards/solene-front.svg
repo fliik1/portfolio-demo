@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1200" viewBox="0 0 1050 600" role="img" aria-labelledby="title"><title id="title">SOLENE — лицевая сторона</title><rect width="1050" height="600" rx="24" fill="#738667"/>
+  <rect x="20" y="20" width="1010" height="560" rx="16" fill="none" stroke="#efc3a9" stroke-opacity=".62" stroke-width="2"/>
+  <g><g fill="none" stroke="#f3e9cf" stroke-width="5" stroke-linecap="round"><path d="M525 200c-65-43-82-94-66-145 50 18 77 63 66 145Zm0 0c10-77 53-121 113-135-1 67-39 113-113 135Zm0 0v93m-56-48c22 9 39 9 56 1"/><circle cx="525" cy="95" r="5" fill="#efc3a9" stroke="none"/></g></g>
+  <text x="525" y="405" text-anchor="middle" fill="#fff8ec" font-family="Georgia,serif" font-size="58" letter-spacing="8">SOLENE</text>
+  <path d="M390 430h270" stroke="#efc3a9" stroke-width="2"/>
+  <text x="525" y="470" text-anchor="middle" fill="#efc3a9" font-family="Arial,sans-serif" font-size="16" letter-spacing="5">СТУДИЯ УХОДА</text></svg>

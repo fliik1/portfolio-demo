@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 600" role="img" aria-labelledby="title">
-  <title id="title">STUDIO ARC — лицевая сторона визитки</title>
-  <rect width="1050" height="600" rx="24" fill="#f1e4d4"/>
-  <rect x="20" y="20" width="1010" height="560" rx="16" fill="none" stroke="#1749ad" stroke-opacity=".6" stroke-width="2"/>
-  <image href="../avatars/studio-arc.png" x="265" y="0" width="520" height="600" preserveAspectRatio="xMidYMid meet"/>
-  <text x="52" y="548" fill="#1749ad" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">ДЕМО · ЛИЦЕВАЯ СТОРОНА</text>
-</svg>

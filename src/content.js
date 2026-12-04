@@ -18,18 +18,6 @@ export const projects = [
     { src: 'covers/solene-banner.jpg', alt: 'Баннер Solene — студия ухода' },
     { src: 'covers/studio-arc-banner.jpg', alt: 'Баннер Studio Arc — архитектурная студия' },
   ] },
-  { id: '5', title: 'Визитки для брендов', category: 'Визитки', description: 'Пять двусторонних концепций визиток с вымышленными контактами и сканируемыми демо-QR-кодами.', visual: 'orbit', images: [
-    { src: 'business-cards/marea-front.svg', alt: 'Marea — лицевая сторона визитки' },
-    { src: 'business-cards/marea-back.svg', alt: 'Marea — оборот визитки, демонстрационные контакты и QR-код' },
-    { src: 'business-cards/bravo-cut-front.svg', alt: 'Bravo Cut — лицевая сторона визитки' },
-    { src: 'business-cards/bravo-cut-back.svg', alt: 'Bravo Cut — оборот визитки, демонстрационные контакты и QR-код' },
-    { src: 'business-cards/ember-bean-front.svg', alt: 'Ember & Bean — лицевая сторона визитки' },
-    { src: 'business-cards/ember-bean-back.svg', alt: 'Ember & Bean — оборот визитки, демонстрационные контакты и QR-код' },
-    { src: 'business-cards/solene-front.svg', alt: 'Solene — лицевая сторона визитки' },
-    { src: 'business-cards/solene-back.svg', alt: 'Solene — оборот визитки, демонстрационные контакты и QR-код' },
-    { src: 'business-cards/studio-arc-front.svg', alt: 'Studio Arc — лицевая сторона визитки' },
-    { src: 'business-cards/studio-arc-back.svg', alt: 'Studio Arc — оборот визитки, демонстрационные контакты и QR-код' },
-  ] },
 ];
 
 export const services = [
