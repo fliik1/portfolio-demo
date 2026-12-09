@@ -4,6 +4,7 @@ export const filters = ['Все', 'Сайт', 'Аватарки', 'Карточ�
 export const projects = [
   { id: '1', title: 'Точка сборки', category: 'Сайт', description: 'Демонстрационный макет страницы сервиса.', visual: 'point' },
   { id: '6', title: 'FORMA DETAILING', category: 'Сайт', description: 'Демонстрационный сайт детейлинг-студии: услуги, галерея и прототип предварительной записи.', visual: 'point', url: './sites/forma-detailing/' },
+  { id: '7', title: 'Клининговая компания', category: 'Сайт', description: 'Сайт сервиса уборки с направлениями услуг, примерами оформления и адаптивной навигацией.', visual: 'point', url: 'http://nekitlqu.beget.tech/' },
   { id: '3', title: 'Логотипы для брендов', category: 'Аватарки', description: 'Пять новых концепций айдентики для разных ниш бизнеса.', visual: 'orbit', images: [
     { src: 'avatars/marea.png', alt: 'Marea — цветочная студия' },
     { src: 'avatars/bravo-cut.png', alt: 'Bravo Cut — барбершоп' },
