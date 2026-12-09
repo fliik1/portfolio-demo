@@ -96,13 +96,16 @@ function Hero() {
 }
 
 function Work() {
-  const [filter, setFilter] = useState('Все');
-  const enabled = true;
-  const shown = filter === 'Все' ? projects : projects.filter(p => p.category === filter);
+  const categories = [
+    ['Сайты', 'Дизайн и интерфейсы', 'sites.html'],
+    ['Аватарки', 'Визуальный образ бренда', 'avatars.html'],
+    ['Баннеры', 'Обложки и графика', 'covers.html'],
+    ['Визитки', 'Печатные макеты', 'business-cards.html'],
+    ['Карточки товаров', 'Предметная подача', 'product-cards.html'],
+  ];
   return <section className="work section-pad" id="work" aria-labelledby="work-title"><div className="shell">
-    <Reveal className="section-title-block"><h2 id="work-title">Сайт, карточки,<br/><em>обложки и визитки.</em></h2><p>Примеры направлений графического дизайна.</p></Reveal>
-    <div className="filters" role="group" aria-label="Фильтр работ">{filters.map(f => <button type="button" key={f} className={filter === f ? 'filter active' : 'filter'} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}</div>
-    <motion.div className="project-grid" layout>{shown.map((project, index) => <motion.article className={`project project-${project.visual}`} key={project.id} layout initial={enabled ? { opacity: 0, y: 18 } : false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: enabled ? .5 : 0, delay: enabled ? Math.min(index % 3, 2) * .07 : 0, ease }}>{project.category === 'Сайт' ? <SitePreview /> : project.images ? <ProductGallery images={project.images} title={project.title} /> : <DemoArt kind={project.visual}/>}<div className="project-meta"><span>{project.category}</span><span>Демо-макет {project.id}</span></div><h3>{project.url ? <a href={project.url}>{project.title}</a> : project.title}</h3><p>{project.description}</p></motion.article>)}</motion.div>
+    <Reveal className="section-title-block"><h2 id="work-title">Работы<br/><em>по направлениям.</em></h2><p>Выберите раздел, чтобы посмотреть макеты.</p></Reveal>
+    <nav className="category-grid" aria-label="Разделы работ">{categories.map(([title, detail, href], i) => <Reveal key={href} delay={i * .035}><a className="category-link" href={`./categories/${href}`}><span className="category-name">{title}</span><span className="category-detail">{detail}</span><span className="category-arrow" aria-hidden="true">↗</span></a></Reveal>)}</nav>
   </div></section>;
 }
 
