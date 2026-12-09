@@ -7,10 +7,9 @@ const base = '/portfolio-demo/sites/forma-detailing/'
 const route = (path: string) => {
   const [pathname, search = ''] = path.split('?')
   const params = new URLSearchParams(search)
-  if (pathname === '/booking') params.set('page', 'booking')
+  if (pathname === '/booking') return `${base}booking/${search ? `?${search}` : ''}`
   if (pathname.startsWith('/services/')) {
-    params.set('page', 'service')
-    params.set('service', pathname.split('/')[2])
+    return `${base}services/${pathname.split('/')[2]}/${search ? `?${search}` : ''}`
   }
   return `${base}?${params.toString()}`
 }
@@ -274,9 +273,11 @@ function App() {
   }, [])
 
   const params = new URLSearchParams(window.location.search)
-  if (params.get('page') === 'booking') return <BookingPage />
-  if (params.get('page') === 'service') {
-    const service = services.find((item) => item.slug === params.get('service'))
+  const path = window.location.pathname.replace(base, '/').replace(/\/$/, '') || '/'
+  if (path === '/booking' || params.get('page') === 'booking') return <BookingPage />
+  if (path.startsWith('/services/') || params.get('page') === 'service') {
+    const slug = path.startsWith('/services/') ? path.split('/')[2] : params.get('service')
+    const service = services.find((item) => item.slug === slug)
     if (service) return <ServicePage service={service} />
   }
   return <><a className="skip-link" href="#services">Перейти к услугам</a><Header /><main><Hero /><Services /><Gallery /><Approach /><Contact /></main><Footer /></>
