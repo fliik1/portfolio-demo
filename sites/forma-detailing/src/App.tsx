@@ -4,7 +4,16 @@ import { useRef } from 'react'
 import KineticCenterBuild from './KineticCenterBuild'
 
 const base = '/portfolio-demo/sites/forma-detailing/'
-const route = (path: string) => base + path.replace(/^\//, '')
+const route = (path: string) => {
+  const [pathname, search = ''] = path.split('?')
+  const params = new URLSearchParams(search)
+  if (pathname === '/booking') params.set('page', 'booking')
+  if (pathname.startsWith('/services/')) {
+    params.set('page', 'service')
+    params.set('service', pathname.split('/')[2])
+  }
+  return `${base}?${params.toString()}`
+}
 
 const services = [
   {
@@ -217,12 +226,12 @@ function Footer() {
 }
 
 function InnerHeader() {
-  return <header className="inner-header" id="top"><a className="inner-brand" href="/" aria-label="FORMA DETAILING — главная">FORMA<span>.</span><small> DETAILING</small></a><a className="inner-back" href="/">← На главную</a></header>
+  return <header className="inner-header" id="top"><a className="inner-brand" href={base} aria-label="FORMA DETAILING — главная">FORMA<span>.</span><small> DETAILING</small></a><a className="inner-back" href={base}>← На главную</a></header>
 }
 
 function ServicePage({ service }: { service: typeof services[number] }) {
   useEffect(() => { document.title = `${service.title} — FORMA DETAILING` }, [service.title])
-  return <><InnerHeader /><main className="inner-page"><section className="detail-hero" aria-labelledby="detail-title"><div className="detail-copy"><a className="text-link" href="/#services">← Все услуги</a><h1 id="detail-title">{service.title}</h1><p>{service.description}</p><a className="detail-cta" href={route(`/booking?service=${service.slug}`)}>Обсудить эту услугу <span aria-hidden="true">↗</span></a></div><img src={service.image} alt={service.alt} /></section><section className="detail-next"><div><h2>Уход начинается с осмотра.</h2><p>Состояние автомобиля определяет объём работ. Обсудим задачу, подберём подход и уточним детали до записи.</p></div><a href={route("/booking")}>Перейти к выбору ухода <span aria-hidden="true">↗</span></a></section></main><Footer /></>
+  return <><InnerHeader /><main className="inner-page"><section className="detail-hero" aria-labelledby="detail-title"><div className="detail-copy"><a className="text-link" href={`${base}#services`}>← Все услуги</a><h1 id="detail-title">{service.title}</h1><p>{service.description}</p><a className="detail-cta" href={route(`/booking?service=${service.slug}`)}>Обсудить эту услугу <span aria-hidden="true">↗</span></a></div><img src={service.image} alt={service.alt} /></section><section className="detail-next"><div><h2>Уход начинается с осмотра.</h2><p>Состояние автомобиля определяет объём работ. Обсудим задачу, подберём подход и уточним детали до записи.</p></div><a href={route("/booking")}>Перейти к выбору ухода <span aria-hidden="true">↗</span></a></section></main><Footer /></>
 }
 
 function BookingPage() {
@@ -264,10 +273,10 @@ function App() {
     return () => observer.disconnect()
   }, [])
 
-  const path = window.location.pathname.replace(base, '/')
-  if (path === '/booking') return <BookingPage />
-  if (path.startsWith('/services/')) {
-    const service = services.find((item) => item.slug === path.split('/')[2])
+  const params = new URLSearchParams(window.location.search)
+  if (params.get('page') === 'booking') return <BookingPage />
+  if (params.get('page') === 'service') {
+    const service = services.find((item) => item.slug === params.get('service'))
     if (service) return <ServicePage service={service} />
   }
   return <><a className="skip-link" href="#services">Перейти к услугам</a><Header /><main><Hero /><Services /><Gallery /><Approach /><Contact /></main><Footer /></>
