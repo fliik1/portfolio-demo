@@ -125,6 +125,18 @@ function Contacts() {
   return <section className="contacts section-pad" id="contacts" aria-labelledby="contacts-title"><div className="shell contact-layout"><Reveal><h2 id="contacts-title">Есть проект?<br/><em>Давайте обсудим.</em></h2><p className="contact-intro">Расскажите о задаче, и вместе найдём подходящий визуальный язык.</p></Reveal><Reveal className="contact-list" delay={.1}><ContactRow label="Telegram" contact={contacts.telegram}/><ContactRow label="ВКонтакте" contact={contacts.vk}/></Reveal></div></section>;
 }
 
+function ScrollToTop() {
+  const [visible, setVisible] = useState(false);
+  const reducedMotion = useReducedMotion();
+  useEffect(() => {
+    const updateVisibility = () => setVisible(window.scrollY > 420);
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    return () => window.removeEventListener('scroll', updateVisibility);
+  }, []);
+  return <AnimatePresence>{visible && <motion.a className="back-to-top" href="#top" aria-label="Вернуться в начало страницы" initial={reducedMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} transition={{ duration: reducedMotion ? 0 : .22, ease }} whileHover={reducedMotion ? undefined : { y: -3 }} whileTap={reducedMotion ? undefined : { scale: .97 }}><ArrowIcon up /><span>Наверх</span></motion.a>}</AnimatePresence>;
+}
+
 export default function App() {
-  return <><a className="skip-link" href="#main">К содержимому</a><Header/><main id="main"><Hero/><Work/><Services/><About/><Contacts/></main><footer className="footer"><div className="shell footer-row"><a href="#top" className="footer-brand">никита портфолио<span>.</span></a><span>Графический дизайн</span><a className="footer-top" href="#top">Наверх <ArrowIcon up /></a></div></footer></>;
+  return <><a className="skip-link" href="#main">К содержимому</a><Header/><main id="main"><Hero/><Work/><Services/><About/><Contacts/></main><footer className="footer"><div className="shell footer-row"><a href="#top" className="footer-brand">никита портфолио<span>.</span></a><span>Графический дизайн</span></div></footer><ScrollToTop/></>;
 }
